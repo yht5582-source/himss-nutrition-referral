@@ -210,7 +210,7 @@ details.defs summary{cursor:pointer;font-weight:750}
  <div class="dhi2"><strong>DHI 2.0 預告</strong><p>HIMSS 在 HIMSS26 APAC 預覽了 DHI 2.0：面向由四個擴為五個，AI 融入各面向，並把「AI 賦能人力（AI-enabled workforce）」從治理與人力獨立出來；已公開提到的還有「治理與領導」與「分析」。實際評量項目仍在制定中，因此本頁仍以現行四面向對照。若院內有 AI 輔助轉介，可先整理：工具好不好用、臨床人員是否信任、AI 生命週期監測與風險管理由誰負責。</p></div>
  <div class="grid2" style="margin-top:14px"><div><h3>用現有紀錄說明</h3><ul class="list"><li>轉介與回訪彙總：同一批轉介、固定截止日，跨期追蹤另註。</li><li>一例去識別化的轉介、接觸與回填紀錄；如無自動回傳，說明實際做法。</li><li>列明未結案或未聯繫案件怎麼交班，不把未回填當未服務。</li></ul></div><div><h3>判讀提醒</h3><ul class="list"><li>統計時每筆納入轉介只計一次，各階段為累計抵達件數。</li><li>本工具假設已依序完成各階段；跳步、退出及未滿追蹤窗口須另行說明。</li><li>工作量是作業次數，不是病人人數，也不是績效評比。</li></ul></div></div>
 </section>
-<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/" rel="noreferrer">HIMSS Digital Health Indicator</a>（現行四大面向）；DHI 2.0 預覽：<a href="https://www.healthcareitnews.com/news/asia/himss-update-digital-health-indicator-ai-era" rel="noreferrer">Healthcare IT News 報導</a>。公開示範：RD01–RD06 是預設示範代碼，不對應公開名單，可在「營養師名單」改成實際姓名。本頁不是 HIMSS 官方工具，不連接院內系統、不含真實結果，也不代表正式評分。</footer>
+<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/" rel="noreferrer">HIMSS Digital Health Indicator</a>（現行四大面向）；DHI 2.0 預覽：<a href="https://www.healthcareitnews.com/news/asia/himss-update-digital-health-indicator-ai-era" rel="noreferrer">Healthcare IT News 報導</a>。營養師名單可在「個別營養師工作量」修改；「載入虛構示範」使用 RD01、RD02 示範代碼，數字皆為虛構，不對應名單中的任何營養師。本頁不是 HIMSS 官方工具，不連接院內系統、不含真實結果，也不代表正式評分。</footer>
 </main>
 
 <script id="calculation">
@@ -243,7 +243,7 @@ function extras(raw,x){
   else if(!x.error)extraDefs.forEach(([,label,p],i)=>{if(!error&&v[i]!==null&&x.n[p]!==null&&v[i]>x.n[p])error='「'+label+'」不可超過「'+stageLabels[p]+'」件數。';});
   return {v,error,rates:extraDefs.map(([,,p],i)=>!error&&!x.error&&v[i]!==null&&x.n[p]>0?100*v[i]/x.n[p]:null)};
 }
-const defaultRoster=['RD01','RD02','RD03','RD04','RD05','RD06'];
+const defaultRoster=['吳莉雅','沈彥汝','曾閔則','李軒安','張宇翔','賴怡萍'];
 const normKey=s=>String(s).trim().normalize('NFKC').toLowerCase();
 /* 營養師名單：以換行、逗號、頓號或分號分隔；去除重複，最多 max 位，每位最長 40 字 */
 function parseRoster(text,max=30){
@@ -389,7 +389,7 @@ function applyRoster(){
   $('rosterNote').textContent=(truncated?'名單超過 30 位，只取前 30 位。':'')+(names.length?'':'名單是空的：時間軸選單沒有選項，仍可手動填執行者。');
   renderTrace();renderWork();
 }
-$('roster').value=roster.join(', ');
+$('roster').value=roster.join('、');
 $('roster').addEventListener('input',()=>{clearTimeout(rosterTimer);rosterTimer=setTimeout(applyRoster,350);});
 $('roster').addEventListener('change',applyRoster);
 let lastWork=null;
