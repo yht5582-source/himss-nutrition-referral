@@ -1,106 +1,439 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="臨床營養科轉介與回訪流程、成效與佐證"><title>營養轉介與回訪紀錄</title>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="臨床營養科轉介與回訪流程、成效與佐證，對照 HIMSS 數位健康指標（DHI）四大面向的公開示範工具">
+<meta name="theme-color" content="#075952">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075952'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23a6ece0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>營養轉介與回訪紀錄｜HIMSS DHI 對照示範</title>
 <style>
-:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#132c37;background:#ecf3f2;line-height:1.55;--ink:#132c37;--accent:#00695f;--line:#c6dcda;--muted:#49636d}*{box-sizing:border-box}body{margin:0}main{max-width:1140px;margin:auto;padding:28px 24px 55px}header{padding:clamp(24px,5vw,58px);background:linear-gradient(115deg,#122f3c,#075952);color:#fff;border-radius:28px}h1{font-size:clamp(2.1rem,5.5vw,4rem);letter-spacing:-.04em;line-height:1.1;margin:.27em 0}.tag{font-weight:750;letter-spacing:.08em;color:#a6ece0}p{margin:.5em 0}h2{font-size:1.5rem;margin:0 0 10px}h3{margin:0 0 8px}section{margin-top:24px}header p{font-size:1.1rem;max-width:660px;color:#daf3ee}nav,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button,nav a{font:inherit;font-weight:700;border:1px solid #a8cbc4;background:#fff;color:#004f48;border-radius:11px;padding:9px 14px;cursor:pointer;text-decoration:none}button:hover,nav a:hover{background:#d9f2ed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9b5500;outline-offset:3px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.tiles,.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.tile{background:#e6f4f0;border-radius:14px;padding:13px;min-width:0;overflow-wrap:anywhere}.tile strong{display:block;font-size:1.65rem}.tile small,.muted{color:var(--muted);font-size:.91rem}.steps button{text-align:left;padding:14px}.steps button[aria-pressed=true]{color:white;background:#00695f}.stepnum{display:block;font-size:.82rem;letter-spacing:.08em;opacity:.9}.detail{margin-top:12px;background:#eef7f5;padding:16px;border-radius:12px;border-left:4px solid var(--accent)}.detail dl{margin:0;display:grid;grid-template-columns:6em 1fr;gap:5px 10px}.detail dt{font-weight:750}.detail dd{margin:0}.pill{background:#e8f1fc;color:#203e66;padding:4px 10px;border-radius:20px;font-weight:750;display:inline-block}.pill.demo{background:#fff0cd;color:#733e00}.split{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:start}.entry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.counts{grid-template-columns:repeat(5,minmax(0,1fr))}label{display:grid;align-content:start;gap:5px;font-weight:700}input,select{font:inherit;width:100%;min-width:0;background:#fff;padding:8px;border:1px solid #91adac;border-radius:8px;color:var(--ink)}.warn{color:#8a270d;font-weight:750}.bars{display:grid;gap:7px}.barrow{display:grid;grid-template-columns:6em 1fr 5em;gap:8px;align-items:center}.track{height:10px;background:#e2eceb;border-radius:20px;overflow:hidden}.bar{display:block;height:100%;width:0;background:#08796f}.barrow output{text-align:right}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list{margin:.5em 0;padding-left:1.3em}.list li+li{margin-top:4px}footer{margin-top:22px;color:var(--muted)}a{color:#005951}.printonly{display:none}
-.dashhero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:12px}.dashhero>div{border-radius:13px;padding:15px;background:#edf6f8;border:1px solid #bfd7dd;min-width:0}.dashhero>div:last-child{background:#075b54;border-color:#075b54;color:#fff}.dashhero span,.dashhero small{display:block}.dashhero strong{font-size:clamp(1.3rem,4vw,2.5rem);line-height:1.2;display:block;overflow-wrap:anywhere}.gapcall{border-left:4px solid #b06718;background:#fff4df;padding:9px 12px;font-weight:750;margin:12px 0}.gapcall+ p{margin-bottom:11px}@media(max-width:540px){.dashhero{gap:6px}.dashhero>div{padding:8px}.dashhero span,.dashhero small{font-size:.84rem}}@media print{.dashhero>div:last-child{background:#e6f4ef;color:#132c37;border-color:#92b7ad}}
-.traceSummary{margin-top:10px;padding:10px 13px;background:#eef7f5;border-radius:12px}.timeline{margin-top:16px}.timeline table{width:100%;border-collapse:collapse;table-layout:fixed}.timeline th,.timeline td{padding:9px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.timeline th:first-child{width:30%}.timeline th{background:#e6f4f0}.timeline .muted{display:block}.timeline input{padding:6px}.timeline .result{display:block;font-size:.9rem;font-weight:750;min-height:1.3em}.timeline input[type=datetime-local]{max-width:100%}
-.workScroll .workTable th:first-child{width:22%}.workTable th,.workTable td{padding:6px}.workTable .result{font-variant-numeric:tabular-nums}.workTable tfoot tr{background:#e6f4f0;font-weight:760}.workTable tr[data-blank=true] .result{color:#49636d}
-@media screen and (max-width:620px){.workTable tfoot,.workTable tfoot tr{display:block}.workTable tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.workTable td:first-child{grid-column:1/-1}}
-@media print{.workTable tr[data-blank=true]{display:none!important}.workTable th,.workTable td{padding:4px}.workTable,.workTable thead,.workTable tbody,.workTable tfoot{display:revert!important}.workTable tr:not([data-blank=true]){display:table-row!important}.workTable td{display:table-cell!important}.workTable td::before{display:none!important}}
-@media(max-width:620px){.timeline table,.timeline tbody,.timeline tr,.timeline td{display:block}.timeline thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.timeline tr{padding:8px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.timeline td{padding:4px;border:0}.timeline td[data-label]::before{content:attr(data-label);display:block;font-weight:750;font-size:.9rem}}
-@media print{.timeline input,.timeline select,.timeline .muted.timelineIntro{display:none!important}.timeline tr{break-inside:avoid}.timeline td{padding:5px}.timeline .result{min-height:0}}
-@media(max-width:760px){.tiles,.counts,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}main{padding:12px 12px 35px}.panel{padding:15px}}@media(max-width:390px){.entry:not(.counts){grid-template-columns:1fr}.barrow{grid-template-columns:5em 1fr 4em;font-size:.87rem}}@media print{@page{size:A4;margin:13mm}body,main{background:white;padding:0}header{color:#132c37;background:#e4f3ef;border:1px solid #72a9a0;padding:14px;border-radius:12px}header p,.tag{color:#153e39}h1{font-size:28px}nav,.actions,.entry,.steps,.detail,.no-print{display:none!important}.printonly{display:block}.panel{padding:12px}.tiles{grid-template-columns:repeat(5,1fr)}section{margin-top:12px;break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#132c37;background:#ecf3f2;line-height:1.55;color-scheme:light;--ink:#132c37;--accent:#00695f;--line:#c6dcda;--muted:#49636d}
+*{box-sizing:border-box}body{margin:0}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+main{max-width:1140px;margin:auto;padding:28px 24px 55px}
+header{padding:clamp(24px,5vw,58px);background:linear-gradient(115deg,#122f3c,#075952);color:#fff;border-radius:28px}
+h1{font-size:clamp(2.1rem,5.5vw,4rem);letter-spacing:-.04em;line-height:1.1;margin:.27em 0}
+.tag{font-weight:750;letter-spacing:.08em;color:#a6ece0}
+p{margin:.5em 0}h2{font-size:1.5rem;margin:0 0 6px}h3{margin:0 0 8px}
+section{margin-top:24px;scroll-margin-top:12px}
+header p{font-size:1.1rem;max-width:680px;color:#daf3ee}
+nav,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button,nav a{font:inherit;font-weight:700;border:1px solid #a8cbc4;background:#fff;color:#004f48;border-radius:11px;padding:9px 14px;cursor:pointer;text-decoration:none}
+button:hover,nav a:hover{background:#d9f2ed}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9b5500;outline-offset:3px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.tiles,.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{background:#e6f4f0;border-radius:14px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.tile strong{display:block;font-size:1.65rem;font-variant-numeric:tabular-nums}
+.tile small,.muted{color:var(--muted);font-size:.91rem}
+.steps button{text-align:left;padding:14px}
+.steps button[aria-pressed=true]{color:#fff;background:#00695f}
+.stepnum{display:block;font-size:.82rem;letter-spacing:.08em;opacity:.9}
+.detail{margin-top:12px;background:#eef7f5;padding:16px;border-radius:12px;border-left:4px solid var(--accent)}
+.detail dl{margin:0;display:grid;grid-template-columns:6em 1fr;gap:6px 10px}
+.detail dt{font-weight:750}.detail dd{margin:0}
+.pill{background:#e8f1fc;color:#203e66;padding:4px 10px;border-radius:20px;font-weight:750;display:inline-block}
+.pill.demo{background:#fff0cd;color:#733e00}
+.split{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:start}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.counts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.xcounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:grid;align-content:start;gap:5px;font-weight:700}
+label small{font-weight:500;color:var(--muted)}
+input,select{font:inherit;width:100%;min-width:0;background:#fff;padding:8px;border:1px solid #91adac;border-radius:8px;color:var(--ink)}
+.warn{color:#8a270d;font-weight:750}.warn:empty,.muted:empty{display:none}
+.bars{display:grid;gap:7px}
+.barrow{display:grid;grid-template-columns:6em 1fr 5em;gap:8px;align-items:center}
+.track{height:10px;background:#e2eceb;border-radius:20px;overflow:hidden}
+.bar{display:block;height:100%;width:0;background:#08796f}
+.barrow output{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{margin:.5em 0;padding-left:1.3em}.list li+li{margin-top:4px}
+footer{margin-top:22px;color:var(--muted)}a{color:#005951}
+.printonly{display:none}
+.subhead{margin-top:20px}
+/* DHI 面向標籤 */
+.dhi{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 0;padding:0;list-style:none}
+.dhi li{font-size:.8rem;font-weight:750;padding:2px 9px;border-radius:20px;border:1px solid transparent;display:inline-block}
+.d-gov{background:#efeafc;color:#43307a;border-color:#d6cbf3!important}
+.d-int{background:#e3f1fb;color:#0b4a6e;border-color:#bfdcf1!important}
+.d-pa{background:#fdeee0;color:#7a3b06;border-color:#f3d2b2!important}
+.d-peh{background:#e6f5ea;color:#1d5a2c;border-color:#bfe3c8!important}
+.xtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xtile{border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0;background:#fbfdfd}
+.xtile strong{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.xtile small{display:block;color:var(--muted);font-size:.88rem}
+.dhicards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.dhicard{border:1px solid var(--line);border-left-width:5px;border-radius:14px;padding:14px 16px;background:#fbfdfd}
+.dhicard.c-gov{border-left-color:#6b52b8}.dhicard.c-int{border-left-color:#1b78ad}.dhicard.c-pa{border-left-color:#b9600f}.dhicard.c-peh{border-left-color:#2f8a47}
+.dhicard h3{margin:0}.dhicard .en{font-size:.85rem;color:var(--muted);font-weight:600}
+.dhicard dl{margin:8px 0 0;display:grid;grid-template-columns:5.5em 1fr;gap:5px 8px;font-size:.95rem}
+.dhicard dt{font-weight:750}.dhicard dd{margin:0}
+.dhi2{margin-top:12px;padding:14px 16px;border-radius:14px;background:#f4f1ea;border:1px dashed #b9a98a}
+details.defs{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdfd}
+details.defs summary{cursor:pointer;font-weight:750}
+.deftable{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+.deftable th,.deftable td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.deftable th{background:#e6f4f0}
+@media screen and (min-width:621px),print{.deftable th:first-child{width:9.5em}.deftable th:last-child{width:10.5em}}
+/* Dashboard */
+.dashhero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:12px}
+.dashhero>div{border-radius:13px;padding:15px;background:#edf6f8;border:1px solid #bfd7dd;min-width:0}
+.dashhero>div:last-child{background:#075b54;border-color:#075b54;color:#fff}
+.dashhero span,.dashhero small{display:block}
+.dashhero strong{font-size:clamp(1.3rem,4vw,2.5rem);line-height:1.2;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.gapcall{border-left:4px solid #b06718;background:#fff4df;padding:9px 12px;font-weight:750;margin:12px 0}
+/* 表格共用 */
+.tablebox{margin-top:16px}
+.tablebox table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tablebox th,.tablebox td{padding:9px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.tablebox th{background:#e6f4f0}
+.tablebox .result{display:block;font-size:.9rem;font-weight:750;min-height:1.3em}
+.traceSummary{margin-top:10px;padding:10px 13px;background:#eef7f5;border-radius:12px}
+.timeline th:first-child{width:30%}
+.timeline .muted{display:block}
+.timeline td select{margin-bottom:6px}
+.timeline input{padding:6px}
+/* 工作量表 */
+.workTable th,.workTable td{padding:6px}
+.workTable th:first-child{width:22%}
+.workTable .rmcol{width:4.6em}
+.workTable td{vertical-align:middle}
+.workTable .result{display:none}
+.workTable strong{font-variant-numeric:tabular-nums}
+.workTable tfoot tr{background:#e6f4f0;font-weight:760}
+.workTable .rm{padding:5px 8px;font-size:.85rem;font-weight:650;color:#8a270d;border-color:#e0b9ad}
+.workTable .rm:hover{background:#fbe9e4}
+@media(max-width:760px){.tiles,.counts,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.dhicards,.xtiles,.xcounts{grid-template-columns:1fr}main{padding:12px 12px 35px}.panel{padding:15px}}
+@media(max-width:390px){.entry:not(.counts){grid-template-columns:1fr}.barrow{grid-template-columns:5em 1fr 4em;font-size:.87rem}.dashhero{gap:6px}.dashhero>div{padding:8px}.dashhero span,.dashhero small{font-size:.84rem}}
+/* 手機：表格改卡片 */
+@media screen and (max-width:620px){
+ .tablebox table,.tablebox tbody,.tablebox tfoot,.tablebox tr,.tablebox td{display:block}
+ .tablebox thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tablebox tr{padding:8px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+ .tablebox td{padding:4px;border:0}
+ .tablebox td[data-label]::before{content:attr(data-label);display:block;font-weight:750;font-size:.86rem;color:var(--muted)}
+ .workTable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+ .workTable td:first-child{grid-column:1/-1}
+ .workTable td.rmcell{grid-column:1/-1;text-align:right}
+ .workTable td.rmcell:empty{display:none}
+ .deftable{font-size:.85rem}
+}
+@media print{
+ @page{size:A4;margin:13mm}
+ :root,body,main{background:#fff}main{padding:0}
+ header{color:#132c37;background:#e4f3ef;border:1px solid #72a9a0;padding:14px;border-radius:12px}
+ header p,.tag{color:#153e39}h1{font-size:28px}
+ nav,.actions,.entry,.steps,.detail,.no-print,.rmcol,.rmcell{display:none!important}
+ .printonly{display:block}.panel{padding:12px}
+ .tiles{grid-template-columns:repeat(5,1fr)}.xtiles{grid-template-columns:repeat(3,1fr)}
+ .dhicards{grid-template-columns:1fr 1fr}
+ section{margin-top:12px}.dhicard,.tablebox tr,.dashhero,.tiles,.xtiles,.deftable tr{break-inside:avoid}
+ .dashhero>div:last-child{background:#e6f4ef;color:#132c37;border-color:#92b7ad}
+ .tablebox input,.tablebox select,.timelineIntro{display:none!important}
+ .tablebox .result,.workTable .result{display:block;min-height:0}
+ .tablebox td{padding:5px}
+ .workTable tr[data-blank=true]{display:none!important}
+ details.defs summary{list-style:none}
+ h2,h3,.dhi,.split{break-after:avoid}h2,h3{break-inside:avoid}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style>
-<main><header><div class="tag">HIMSS DHI · 公開示範版</div><h1>營養轉介與回訪紀錄</h1><p>從收到轉介到結果回填，說清楚每一步誰接手、留下什麼紀錄，以及哪些地方還沒接上。</p><nav aria-label="頁內導覽"><a href="#flow">看流程</a><a href="#results">看結果</a><a href="#work">看工作量</a><a href="#evidence">看佐證</a></nav></header>
-<section class="panel" id="results"><div class="split"><div><h2>營養轉介 Dashboard</h2><p id="scope" class="muted">請填期間及同一批轉介的彙總件數。</p></div><span id="mode" class="pill">院內數據待填</span></div><div id="dashHero" class="dashhero" aria-label="本期三個重點指標"><div><span>納入轉介</span><strong id="dTotal">—</strong><small>同一批轉介</small></div><div><span>完成回訪</span><strong id="dFollow">—</strong><small id="dFollowN">完成件數待填</small></div><div><span>結果已回填</span><strong id="dBack">—</strong><small id="dBackN">回填件數待填</small></div></div><p id="dashGap" class="gapcall" aria-live="polite">回填差額：待填</p><p id="dashWatch" class="muted"></p><h3>各階段件數</h3><div id="tiles" class="tiles"></div><p id="error" class="warn" role="status"></p><p class="muted">各階段比率均以本期納入轉介件數為分母；空白為未提供，0 為確認無件數。不是 HIMSS 分數。</p>
-<h3 style="margin-top:16px">各階段占納入轉介比例</h3><div class="bars" id="bars" aria-label="各階段占納入轉介比例"></div><div class="entry"><label>統計期間（選填）<input id="period" maxlength="42" placeholder="例：2026/11/01–11/30"></label><label>觀察截止日（選填）<input id="cutoff" type="date"></label></div>
-<div class="entry counts" id="fields"></div>
-<div class="actions"><button id="demo">載入虛構示範</button><button id="clear">清空輸入</button><button id="print">列印／存 PDF</button></div><p class="muted no-print">僅輸入彙總數字，不輸入病人資料。輸入只存在目前頁面，重新整理即清空，不上傳、不跨裝置同步。</p></section>
-<section class="panel" id="flow"><h2>轉介如何走完？</h2><p class="muted">以下是約談用的流程框架，不等於院內現行 SOP。點選步驟看要核對的事。</p><div id="steps" class="steps"></div><div id="detail" class="detail" aria-live="polite"></div><div class="timeline"><div class="split"><h3>執行時間軸</h3><span class="pill" id="traceMode">紀錄待填</span></div><p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師，其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。限填作業分工及時間，不填病人資料。</p><table><thead><tr><th scope="col">流程／時間定義</th><th scope="col">由誰執行</th><th scope="col">時間點（台灣時間）</th></tr></thead><tbody id="timelineRows"></tbody></table><div class="traceSummary"><strong>本筆分工摘要</strong><ul id="traceAttribution" class="list"></ul><p class="muted">只顯示同時填有執行者和實際時間的步驟；不會再加進本期工作量，避免重算。當期工作量請依正式紀錄按實際執行者彙總。</p></div></div><ol id="printflow" class="printonly"></ol></section>
-<section class="panel" id="work"><div class="split"><div><h2>個別營養師工作量</h2><p class="muted" id="workScope">採用頁首的期間和截止日。</p></div><span id="workMode" class="pill">工作量待填</span></div>
-<p>每列一位營養師。填入同一期間內、依每一步實際執行者填作業次數，不全歸給原接案者，可用一致的代碼代替姓名。單次共同作業只記在一位主責者；空白是未提供，確認未做才填 0。</p>
-<div class="workScroll timeline"><table class="workTable"><thead><tr><th scope="col">營養師</th><th scope="col">接案</th><th scope="col">聯繫</th><th scope="col">評估</th><th scope="col">回訪</th><th scope="col">回填</th><th scope="col">總作業</th></tr></thead><tbody id="workRows"></tbody><tfoot id="workFoot"></tfoot></table></div><p id="workError" class="warn" role="status"></p>
-<div class="actions"><button id="addStaff">新增營養師</button></div><p class="muted">總作業是不同作業次數的加總，<strong>不是病人人數</strong>；同一個案可能有多次聯繫。工作量看執行期間，與頁首「同批轉介」的流程件數不必相等。任一欄尚未填報時，不把它算成 0；合計也不視為完整。</p></section>
-<section class="panel" id="evidence"><h2>約談佐證與待確認事項</h2><div class="grid2"><div><h3>用現有紀錄說明</h3><ul class="list"><li>轉介與回訪彙總：同一批轉介、固定截止日，跨期追蹤另註。</li><li>一例去識別化的轉介、接觸與回填紀錄；如無自動回傳，說明實際做法。</li><li>列明未結案或未聯繫案件怎麼交班，不把未回填當未服務。</li></ul></div><div><h3>對應 DHI 討論</h3><ul class="list"><li><b>治理與人力：</b>分工、權限和未完成案件的追蹤責任。</li><li><b>互通性：</b>營養科與原轉介端能否看見同一結果。</li><li><b>預測分析：</b>若有 AI 轉介，區分風險提示與實際服務成效。</li><li><b>以病人為中心：</b>辨認交通、時間與聯絡障礙；流程件數不是臨床成效。</li></ul></div></div><p class="muted">統計時每筆納入轉介只計一次，各階段為累計抵達件數；本工具假設已依序完成各階段，跳步、退出及未滿追蹤窗口須另行說明。</p></section>
-<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/">HIMSS Digital Health Indicator</a>。公開示範：RD01–RD06 是示範代碼，不對應公開名單。本頁不連接院內系統、不含真實結果，也不代表正式評分。</footer></main>
+</head>
+<body>
+<main>
+<header>
+ <div class="tag">HIMSS DHI 四大面向 · 公開示範版</div>
+ <h1>營養轉介與回訪紀錄</h1>
+ <p>從收到轉介到結果回填，說清楚每一步誰接手、留下什麼紀錄、哪些地方還沒接上；各區塊都對應 HIMSS 數位健康指標（DHI）的治理與人力、資訊互通性、預測性分析、以人為本的健康照護。</p>
+ <nav aria-label="頁內導覽"><a href="#results">看結果</a><a href="#flow">看流程</a><a href="#work">看工作量</a><a href="#evidence">看 DHI 對照</a></nav>
+</header>
+
+<section class="panel" id="results">
+ <div class="split"><div><h2>營養轉介 Dashboard</h2><ul class="dhi" aria-label="對應 DHI 面向"><li class="d-pa">預測性分析</li><li class="d-int">資訊互通性</li><li class="d-peh">以人為本的健康照護</li></ul><p id="scope" class="muted">請填期間及同一批轉介的彙總件數。</p></div><span id="mode" class="pill">院內數據待填</span></div>
+ <div id="dashHero" class="dashhero" role="group" aria-label="本期三個重點指標"><div><span>納入轉介</span><strong id="dTotal">—</strong><small>同一批轉介</small></div><div><span>完成回訪</span><strong id="dFollow">—</strong><small id="dFollowN">完成件數待填</small></div><div><span>結果已回填</span><strong id="dBack">—</strong><small id="dBackN">回填件數待填</small></div></div>
+ <p id="dashGap" class="gapcall" aria-live="polite">回填差額：待填</p><p id="dashWatch" class="muted"></p>
+ <h3>各階段件數</h3><div id="tiles" class="tiles"></div>
+ <p id="error" class="warn" role="status"></p>
+ <p class="muted">各階段比率均以本期納入轉介件數為分母；空白為未提供，0 為確認無件數。不是 HIMSS 分數。</p>
+ <h3 style="margin-top:16px">各階段占納入轉介比例</h3><div class="bars" id="bars" role="group" aria-label="各階段占納入轉介比例"></div>
+ <h3 class="subhead">DHI 延伸指標（選填）</h3>
+ <p class="muted">把轉介流程連到 DHI 面向：自動觸發看預測性分析、數位管道看以人為本、電子回填看互通性。分母是對應階段的件數。</p>
+ <div id="xtiles" class="xtiles"></div><p id="xerror" class="warn" role="status"></p>
+ <div class="entry"><label>統計期間（選填）<input id="period" maxlength="42" placeholder="例：2026/11/01–11/30"></label><label>觀察截止日（選填）<input id="cutoff" type="date"></label></div>
+ <div class="entry counts" id="fields"></div>
+ <div class="entry xcounts" id="xfields"></div>
+ <div class="actions"><button type="button" id="demo">載入虛構示範</button><button type="button" id="clear">清空輸入</button><button type="button" id="print">列印／存 PDF</button><button type="button" id="exportFhir">下載 FHIR MeasureReport</button></div>
+ <p id="exportMsg" class="muted no-print" role="status"></p>
+ <p class="muted no-print">僅輸入彙總數字，不輸入病人資料。輸入只存在目前頁面，重新整理即清空；本頁以內容安全政策封鎖所有對外連線，資料不會上傳或跨裝置同步，下載檔只存到你的裝置。</p>
+ <details class="defs" id="defs"><summary>指標定義（資料字典）</summary><table class="deftable" id="defTable"><thead><tr><th scope="col">指標</th><th scope="col">分子</th><th scope="col">分母</th><th scope="col">DHI 面向</th></tr></thead><tbody></tbody></table><p class="muted">同一筆轉介只計一次；各階段為截至觀察截止日的累計抵達件數。若院內定義不同，請以院內定義為準並在約談時說明。</p></details>
+</section>
+
+<section class="panel" id="flow">
+ <h2>轉介如何走完？</h2><ul class="dhi" aria-label="對應 DHI 面向"><li class="d-gov">治理與人力</li><li class="d-int">資訊互通性</li><li class="d-pa">預測性分析</li><li class="d-peh">以人為本的健康照護</li></ul>
+ <p class="muted">以下是約談用的流程框架，不等於院內現行 SOP。<span class="no-print">點選步驟看要核對的事與對應的 DHI 面向。</span></p>
+ <div id="steps" class="steps"></div><div id="detail" class="detail" aria-live="polite"></div>
+ <h3 class="printonly" style="margin-top:10px">流程框架</h3><ol id="printflow" class="printonly list"></ol>
+ <div class="timeline tablebox">
+  <div class="split"><h3>執行時間軸（單一案例）</h3><span class="pill" id="traceMode">紀錄待填</span></div>
+  <p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師，其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。限填作業分工及時間，不填病人資料。</p>
+  <table><thead><tr><th scope="col">流程／時間定義</th><th scope="col">由誰執行</th><th scope="col">時間點（台灣時間）</th></tr></thead><tbody id="timelineRows"></tbody></table>
+  <p id="traceWarn" class="warn" role="status"></p>
+  <div class="traceSummary"><strong>本筆分工摘要</strong><ul id="traceAttribution" class="list"></ul><strong>各步間隔</strong><ul id="traceIntervals" class="list"></ul><p class="muted">分工只顯示同時填有執行者和實際時間的步驟，不會再加進本期工作量，避免重算；當期工作量請依正式紀錄按實際執行者彙總。間隔以相鄰的已填時間計算。</p></div>
+ </div>
+</section>
+
+<section class="panel" id="work">
+ <div class="split"><div><h2>個別營養師工作量</h2><ul class="dhi" aria-label="對應 DHI 面向"><li class="d-gov">治理與人力</li></ul><p class="muted" id="workScope">採用頁首的期間和截止日。</p></div><span id="workMode" class="pill">工作量待填</span></div>
+ <p>每列一位營養師。填入同一期間內、依每一步實際執行者填作業次數，不全歸給原接案者，可用一致的代碼代替姓名。單次共同作業只記在一位主責者；空白是未提供，確認未做才填 0。</p>
+ <div class="tablebox"><table class="workTable"><thead><tr><th scope="col">營養師</th><th scope="col">接案</th><th scope="col">聯繫</th><th scope="col">評估</th><th scope="col">回訪</th><th scope="col">回填</th><th scope="col">總作業</th><th scope="col" class="rmcol"><span class="muted">操作</span></th></tr></thead><tbody id="workRows"></tbody><tfoot id="workFoot"></tfoot></table></div>
+ <p id="workError" class="warn" role="status"></p><p id="workNote" class="muted" role="status"></p>
+ <div class="actions"><button type="button" id="addStaff">新增營養師</button><button type="button" id="exportCsv">下載工作量 CSV</button></div>
+ <p class="muted">總作業是不同作業次數的加總，<strong>不是病人人數</strong>；同一個案可能有多次聯繫。工作量看執行期間，與頁首「同批轉介」的流程件數不必相等。任一欄尚未填報時，不把它算成 0；合計也不視為完整。</p>
+</section>
+
+<section class="panel" id="evidence">
+ <h2>DHI 四大面向對照與約談佐證</h2>
+ <p class="muted">HIMSS 數位健康指標（Digital Health Indicator, DHI）是機構層級的數位健康成熟度評估，用來找出改善方向、擬定數位轉型策略。DHI 沒有針對單一工具的檢核清單；下表說明本頁每個區塊提供哪一個面向的佐證、約談時還要準備什麼。這是對照框架，不是 HIMSS 官方題目或分數。</p>
+ <div class="dhicards">
+  <article class="dhicard c-gov"><h3>治理與人力 <span class="en">Governance &amp; Workforce</span></h3><dl><dt>HIMSS 看</dt><dd>資料治理與資安，以及數位工具能否支撐可持續的人力。</dd><dt>本頁對應</dt><dd>執行時間軸（每一步誰接手）、個別營養師工作量、指標定義（資料字典）、頁面封鎖對外連線且不存資料。</dd><dt>約談可備</dt><dd>分工與系統權限、未結案件的交班與追蹤責任、工作量能否由系統直接產出、營養師的數位工具訓練。</dd></dl></article>
+  <article class="dhicard c-int"><h3>資訊互通性 <span class="en">Interoperability</span></h3><dl><dt>HIMSS 看</dt><dd>院內外系統、裝置之間的串聯程度，以及資料交換卡在哪裡。</dd><dt>本頁對應</dt><dd>「結果已回填」比率與回填差額、電子回填占比、FHIR MeasureReport 與 CSV 匯出。</dd><dt>約談可備</dt><dd>轉介單與營養回覆是否在同一病歷系統可見、是否需人工抄寫、是否使用 HL7 FHIR 等標準、跨院轉介如何交換結果。</dd></dl></article>
+  <article class="dhicard c-pa"><h3>預測性分析 <span class="en">Predictive Analytics</span></h3><dl><dt>HIMSS 看</dt><dd>把資料轉成知識、洞察與成果，並持續追蹤結果。</dd><dt>本頁對應</dt><dd>各階段漏斗比率、最大落差提示、自動觸發轉介占比、時間軸各步間隔。</dd><dt>約談可備</dt><dd>營養風險篩檢或 AI 是否自動觸發轉介；風險提示與實際服務成效分開呈現；指標定義、追蹤頻率與改善行動。</dd></dl></article>
+  <article class="dhicard c-peh"><h3>以人為本的健康照護 <span class="en">Person-Enabled Health</span></h3><dl><dt>HIMSS 看</dt><dd>運用病人入口網站等行動與數位工具、數據驅動照護，提升病人參與與健康成果。</dd><dt>本頁對應</dt><dd>第 2 步「已聯繫」、第 4 步「完成回訪」、數位管道回訪占比。</dd><dt>約談可備</dt><dd>病人可用哪些管道接收衛教與回訪（App、入口網站、簡訊、視訊）；交通、時間與聯絡障礙怎麼處理；流程件數不等於臨床成效。</dd></dl></article>
+ </div>
+ <div class="dhi2"><strong>DHI 2.0 預告</strong><p>HIMSS 在 HIMSS26 APAC 預覽了 DHI 2.0：面向由四個擴為五個，AI 融入各面向，並把「AI 賦能人力（AI-enabled workforce）」從治理與人力獨立出來；已公開提到的還有「治理與領導」與「分析」。實際評量項目仍在制定中，因此本頁仍以現行四面向對照。若院內有 AI 輔助轉介，可先整理：工具好不好用、臨床人員是否信任、AI 生命週期監測與風險管理由誰負責。</p></div>
+ <div class="grid2" style="margin-top:14px"><div><h3>用現有紀錄說明</h3><ul class="list"><li>轉介與回訪彙總：同一批轉介、固定截止日，跨期追蹤另註。</li><li>一例去識別化的轉介、接觸與回填紀錄；如無自動回傳，說明實際做法。</li><li>列明未結案或未聯繫案件怎麼交班，不把未回填當未服務。</li></ul></div><div><h3>判讀提醒</h3><ul class="list"><li>統計時每筆納入轉介只計一次，各階段為累計抵達件數。</li><li>本工具假設已依序完成各階段；跳步、退出及未滿追蹤窗口須另行說明。</li><li>工作量是作業次數，不是病人人數，也不是績效評比。</li></ul></div></div>
+</section>
+<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/" rel="noreferrer">HIMSS Digital Health Indicator</a>（現行四大面向）；DHI 2.0 預覽：<a href="https://www.healthcareitnews.com/news/asia/himss-update-digital-health-indicator-ai-era" rel="noreferrer">Healthcare IT News 報導</a>。公開示範：RD01–RD06 是示範代碼，不對應公開名單。本頁不是 HIMSS 官方工具，不連接院內系統、不含真實結果，也不代表正式評分。</footer>
+</main>
+
 <script id="calculation">
+/* 純計算函式：不碰 DOM，方便單獨測試 */
+const stageLabels=['納入轉介','已聯繫','完成評估','完成回訪','結果已回填'];
+function toCount(x){return String(x).trim()===''?null:Number(x);}
 function calculate(raw){
-  const n=raw.map(x=>String(x).trim()===''?null:Number(x)); const invalid=n.some(x=>x!==null&&(!Number.isSafeInteger(x)||x<0));
-  const known=n.filter(x=>x!==null); const sequence=known.some((x,i)=>i>0&&x>known[i-1]);
+  const n=raw.map(toCount);
+  const invalid=n.some(x=>x!==null&&(!Number.isSafeInteger(x)||x<0));
+  const known=n.filter(x=>x!==null);
+  const sequence=known.some((x,i)=>i>0&&x>known[i-1]);
   const error=invalid?'件數須為非負整數。':sequence?'後續階段件數不可超過前一個已填階段；請確認是同一批轉介。':'';
-  return {n,error,rates:n.slice(1).map(x=>!error&&n[0]>0&&x!==null?100*x/n[0]:null)};
+  return {n,error,zeroBase:!error&&n[0]===0,rates:n.slice(1).map(x=>!error&&n[0]>0&&x!==null?100*x/n[0]:null)};
 }
 function dashboard(x){
-  const labels=['納入轉介','已聯繫','完成評估','完成回訪','結果已回填'];
   if(x.error)return {gap:null,watch:null};
   const gap=x.n[0]!==null&&x.n[4]!==null?x.n[0]-x.n[4]:null;
   let watch=null;
-  if(x.n.every(v=>v!==null)) for(let i=0;i<4;i++){const delta=x.n[i]-x.n[i+1];if(delta>0&&(!watch||delta>watch[2]))watch=[labels[i],labels[i+1],delta];}
+  if(x.n.every(v=>v!==null))for(let i=0;i<4;i++){const delta=x.n[i]-x.n[i+1];if(delta>0&&(!watch||delta>watch[2]))watch=[stageLabels[i],stageLabels[i+1],delta];}
   return {gap,watch};
 }
+/* DHI 延伸指標：[代碼, 名稱, 分母階段, DHI 面向, 分子說明] */
+const extraDefs=[
+  ['auto','自動觸發轉介',0,'pa','由營養風險篩檢、規則或 AI 自動產生的轉介件數'],
+  ['digital','數位管道回訪',3,'peh','經 App、病人入口網站、簡訊或視訊完成的回訪件數'],
+  ['eback','電子回填',4,'int','原轉介端在自己的系統可直接看到、無須人工抄寫的回填件數']];
+function extras(raw,x){
+  const v=raw.map(toCount);let error='';
+  if(v.some(a=>a!==null&&(!Number.isSafeInteger(a)||a<0)))error='延伸指標件數須為非負整數。';
+  else if(!x.error)extraDefs.forEach(([,label,p],i)=>{if(!error&&v[i]!==null&&x.n[p]!==null&&v[i]>x.n[p])error='「'+label+'」不可超過「'+stageLabels[p]+'」件數。';});
+  return {v,error,rates:extraDefs.map(([,,p],i)=>!error&&!x.error&&v[i]!==null&&x.n[p]>0?100*v[i]/x.n[p]:null)};
+}
 const nutritionRoster=['RD01','RD02','RD03','RD04','RD05','RD06'];
+const normKey=s=>String(s).trim().normalize('NFKC').toLowerCase();
 function traceWork(entries){
- const by=new Map();
- entries.forEach(([name,t],i)=>{const actor=String(name).trim();if(!actor||!t)return;const key=actor.normalize('NFKC').toLowerCase();if(!by.has(key))by.set(key,{actor,steps:[]});by.get(key).steps.push(i);});
- return [...by.values()];
+  const by=new Map();
+  entries.forEach(([name,t],i)=>{const actor=String(name).trim();if(!actor||!t)return;const key=normKey(actor);if(!by.has(key))by.set(key,{actor,steps:[]});by.get(key).steps.push(i);});
+  return [...by.values()];
 }
+/* 時間軸檢查：先後順序、是否晚於觀察截止日 */
+function traceIssues(times,labels,cutoff){
+  const out=[];let last=null;
+  times.forEach((t,i)=>{
+    if(!t)return;
+    if(last&&t<last.t)out.push('「'+labels[i]+'」的時間早於「'+labels[last.i]+'」，請核對先後順序。');
+    if(cutoff&&t.slice(0,10)>cutoff)out.push('「'+labels[i]+'」晚於觀察截止日（'+cutoff+'），不應納入本期。');
+    if(!last||t>=last.t)last={t,i};
+  });
+  return out;
+}
+/* 相鄰已填時間的間隔（分鐘）；datetime-local 字串視為同一時區 */
+function traceIntervals(times){
+  const ms=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(t||'');return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null;};
+  const pts=times.map((t,i)=>[i,ms(t)]).filter(([,v])=>v!==null);
+  const out=[];for(let k=1;k<pts.length;k++)out.push([pts[k-1][0],pts[k][0],(pts[k][1]-pts[k-1][1])/60000]);
+  return out;
+}
+function formatMinutes(m){const a=Math.abs(m),s=m<0?'－':'';return a<60?s+Math.round(a)+' 分鐘':a<2880?s+(a/60).toFixed(1).replace(/\.0$/,'')+' 小時':s+(a/1440).toFixed(1).replace(/\.0$/,'')+' 天';}
 function workload(a){
- const rows=a.filter(r=>r.some(x=>String(x).trim()!=='')).map(r=>({name:String(r[0]).trim(),values:r.slice(1).map(v=>String(v).trim()===''?null:Number(v))}));
- const keys=rows.map(r=>r.name.normalize('NFKC').toLowerCase());
- const error=rows.some(r=>!r.name)?'有作業件數的列請填營養師姓名或代碼。':new Set(keys).size!==keys.length?'姓名或代碼重複，請合併同一位營養師的記錄。':rows.some(r=>r.values.some(v=>v!==null&&(!Number.isSafeInteger(v)||v<0)))?'工作量請輸入非負整數。':'';
- function sum(v){if(error||!v.length||v.includes(null))return null;const out=v.reduce((n,x)=>n+x,0);return Number.isSafeInteger(out)?out:null;}
- const totals=Array.from({length:5},(_,i)=>sum(rows.map(r=>r.values[i])));
- return {rows:rows.map(r=>({...r,total:sum(r.values)})),totals,total:sum(totals),error};
+  const rows=a.filter(r=>r.some(x=>String(x).trim()!=='')).map(r=>({name:String(r[0]).trim(),values:r.slice(1).map(toCount)}));
+  const keys=rows.map(r=>normKey(r.name));
+  const error=rows.some(r=>!r.name)?'有作業件數的列請填營養師姓名或代碼。':new Set(keys).size!==keys.length?'姓名或代碼重複，請合併同一位營養師的記錄。':rows.some(r=>r.values.some(v=>v!==null&&(!Number.isSafeInteger(v)||v<0)))?'工作量請輸入非負整數。':'';
+  function sum(v){if(error||!v.length||v.includes(null))return null;const out=v.reduce((n,x)=>n+x,0);return Number.isSafeInteger(out)?out:null;}
+  const totals=Array.from({length:5},(_,i)=>sum(rows.map(r=>r.values[i])));
+  return {rows:rows.map(r=>({...r,total:sum(r.values)})),totals,total:sum(totals),error};
 }
+/* HL7 FHIR R4 MeasureReport（summary）：彙總件數，不含病人資料 */
+function measureReport(x,ex,opt){
+  const POP='http://terminology.hl7.org/CodeSystem/measure-population';
+  const pop=(code,count)=>{const p={code:{coding:[{system:POP,code}]}};if(count!==null&&count!==undefined)p.count=count;return p;};
+  const score=r=>r===null?undefined:{value:Math.round(r*10)/10,unit:'%',system:'http://unitsofmeasure.org',code:'%'};
+  const group=(code,text,den,num,r)=>{const g={code:{coding:[{system:opt.base+'/CodeSystem/nutrition-referral-indicator',code}],text},population:[pop('denominator',den),pop('numerator',num)]};const s=score(r);if(s)g.measureScore=s;return g;};
+  const groups=[{code:{coding:[{system:opt.base+'/CodeSystem/nutrition-referral-indicator',code:'referred'}],text:'納入轉介'},population:[pop('initial-population',x.n[0])]}];
+  ['contacted','assessed','followed-up','result-returned'].forEach((code,i)=>groups.push(group(code,stageLabels[i+1]+'／'+stageLabels[0],x.n[0],x.n[i+1],x.rates[i])));
+  extraDefs.forEach(([code,label,p],i)=>{if(ex.v[i]!==null)groups.push(group(code,label+'／'+stageLabels[p],x.n[p],ex.v[i],ex.rates[i]));});
+  const r={resourceType:'MeasureReport',status:'complete',type:'summary',measure:opt.base+'/Measure/nutrition-referral-funnel',date:opt.now,period:{end:opt.cutoff||opt.today},group:groups};
+  if(opt.demo)r.meta={tag:[{system:'http://terminology.hl7.org/CodeSystem/v3-ActReason',code:'HTEST',display:'test health data'}]};
+  return r;
+}
+function csvCell(v){let s=v===null||v===undefined?'':String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 </script>
 <script>
+const dhi={gov:['治理與人力','Governance & Workforce'],int:['資訊互通性','Interoperability'],pa:['預測性分析','Predictive Analytics'],peh:['以人為本的健康照護','Person-Enabled Health']};
+/* [步驟, 參考角色, 現場說明, 佐證例, DHI 面向, DHI 核對重點] */
 const steps=[
-['納入轉介','原轉介端','先確認轉介收到了哪一筆，以及轉介原因。','轉介來源、收件日期；重複轉介如何排除。'],
-['已聯繫','營養科接案窗口','聯繫病人，確認需求與是否能安排。未接通另外留紀錄。','聯繫日期、方式；未聯繫到的責任人與下一次追蹤。'],
-['完成評估','營養師','完成營養評估或諮詢，記錄可行照護計畫。','實際完成日期；已排約不等於完成。'],
-['完成回訪','營養科追蹤人員','回看是否開始執行、有無困難，以及是否需要再轉介。','回訪日期、結果；未到診或未接通如何處理。'],
-['結果已回填','營養科與原轉介端','將回訪結果補回約定位置，確認原轉介端能否讀取。','實際回填位置、時間、可見範圍及尚未回填原因。']];
+['納入轉介','原轉介端','先確認轉介收到了哪一筆，以及轉介原因。','轉介來源、收件日期；重複轉介如何排除。',['int','pa'],'轉介單是否以電子方式送達營養科；若由營養風險篩檢或 AI 自動觸發，記錄觸發來源。'],
+['已聯繫','營養科接案窗口','聯繫病人，確認需求與是否能安排。未接通另外留紀錄。','聯繫日期、方式；未聯繫到的責任人與下一次追蹤。',['peh','gov'],'病人可經哪些管道被聯繫（電話、簡訊、App／入口網站、視訊）；未接通由誰負責追蹤。'],
+['完成評估','營養師','完成營養評估或諮詢，記錄可行照護計畫。','實際完成日期；已排約不等於完成。',['gov','int'],'評估由誰執行、權限如何設定；評估紀錄是否寫回病歷供其他團隊查看。'],
+['完成回訪','營養科追蹤人員','回看是否開始執行、有無困難，以及是否需要再轉介。','回訪日期、結果；未到診或未接通如何處理。',['peh','pa'],'病人能否用數位工具回報執行狀況；回訪結果是否被追蹤成指標。'],
+['結果已回填','營養科與原轉介端','將回訪結果補回約定位置，確認原轉介端能否讀取。','實際回填位置、時間、可見範圍及尚未回填原因。',['int','pa'],'原轉介端能否在自己的系統看到結果；回填率是否用來追蹤閉環成效。']];
+const stageDhi=[['pa'],['peh','pa'],['pa'],['peh','pa'],['int','pa']];
 const $=id=>document.getElementById(id);
-$('fields').innerHTML=steps.map(([t],i)=>'<label>'+t+'<input aria-label="'+t+'" id="v'+i+'" inputmode="numeric" type="number" min="0" step="1" placeholder="待填"></label>').join('');
+const chips=keys=>'<ul class="dhi">'+keys.map(k=>'<li class="d-'+k+'">'+dhi[k][0]+'</li>').join('')+'</ul>';
+const fmt=new Intl.NumberFormat('zh-TW');
+const pct=v=>v.toFixed(1)+'%';
+let demo=false,demoEdited=false;
+function setMode(el,hasInput,kind,manualText,idleText){el.textContent=demo?(demoEdited?'示範資料已修改 · 非院內':'虛構示範 · 非院內')+kind:hasInput?manualText:idleText;el.classList.toggle('demo',demo);}
+
+/* 建立固定版面 */
+const numAttrs='inputmode="numeric" type="number" min="0" step="1"';
+$('fields').innerHTML=steps.map(([t],i)=>'<label>'+t+'<input id="v'+i+'" '+numAttrs+' placeholder="待填"></label>').join('');
+$('xfields').innerHTML=extraDefs.map(([,label,p],i)=>'<label>'+label+'（件）<small>占「'+stageLabels[p]+'」</small><input id="x'+i+'" '+numAttrs+' placeholder="選填"></label>').join('');
 $('tiles').innerHTML=steps.map(([t],i)=>'<div class="tile">'+t+'<strong id="n'+i+'">—</strong><small id="p'+i+'"></small></div>').join('');
+$('xtiles').innerHTML=extraDefs.map(([,label,,k],i)=>'<div class="xtile">'+chips([k])+'<span>'+label+'</span><strong id="xr'+i+'">—</strong><small id="xn'+i+'">選填</small></div>').join('');
 $('bars').innerHTML=steps.slice(1).map(([t],i)=>'<div class="barrow"><span>'+t+'</span><div class="track" aria-hidden="true"><span class="bar" id="b'+i+'"></span></div><output id="r'+i+'">—</output></div>').join('');
 $('steps').innerHTML=steps.map(([t],i)=>'<button type="button" id="s'+i+'" aria-controls="detail" aria-pressed="false"><span class="stepnum">第 '+(i+1)+' 步</span>'+t+'</button>').join('');
-$('printflow').innerHTML=steps.map(([t,o,a,e])=>'<li><strong>'+t+'</strong>：'+a+' '+e+'</li>').join('');
+$('printflow').innerHTML=steps.map(([t,o,a,e,d])=>'<li><strong>'+t+'</strong>（參考角色：'+o+'）：'+a+' 佐證：'+e+' DHI：'+d.map(k=>dhi[k][0]).join('、')+'。</li>').join('');
+$('defTable').tBodies[0].innerHTML=steps.slice(1).map(([t],i)=>'<tr><td>'+t+'比率</td><td>截至截止日已達「'+t+'」的件數</td><td>同一批納入轉介件數</td><td>'+chips(stageDhi[i+1])+'</td></tr>').join('')+extraDefs.map(([,label,p,k,num])=>'<tr><td>'+label+'占比</td><td>'+num+'</td><td>「'+stageLabels[p]+'」件數</td><td>'+chips([k])+'</td></tr>').join('')+'<tr><td>回填差額</td><td colspan="2">納入轉介件數－結果已回填件數（不等於逾期件數）</td><td>'+chips(['int'])+'</td></tr><tr><td>個別營養師作業次數</td><td colspan="2">依每一步實際執行者計次，不是病人人數</td><td>'+chips(['gov'])+'</td></tr>';
 const timeLabels=['轉介收件','實際聯繫','評估完成','回訪完成','實際回填'];
 const nutritionOptions='<option value="">選擇營養師</option>'+nutritionRoster.map(n=>'<option>'+n+'</option>').join('');
-$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'選擇營養師">'+nutritionOptions+'</select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td></tr>').join('');
+$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'：選擇營養師">'+nutritionOptions+'</select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'：執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'：實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td></tr>').join('');
+const inputs=steps.map((_,i)=>$('v'+i));
+const xinputs=extraDefs.map((_,i)=>$('x'+i));
 const traceInputs=steps.flatMap((_,i)=>[$('actor'+i),$('when'+i)]);
-function renderTrace(){let any=false;steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(), stamp=$('when'+i).value;$('personPick'+i).value=nutritionRoster.includes(actor)?actor:'';any=any||!!(actor||stamp);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';});$('traceMode').textContent=demo?'虛構示範 · 非院內紀錄':any?'手動輸入 · 未經系統驗證':'紀錄待填';$('traceMode').classList.toggle('demo',demo);const grouped=traceWork(steps.map((_,i)=>[$('actor'+i).value,$('when'+i).value]));const out=$('traceAttribution');out.textContent='';(grouped.length?grouped.map(x=>x.actor+'：'+x.steps.map(i=>steps[i][0]).join('、')):['尚無同時填寫執行者和時間的步驟。']).forEach(text=>{const li=document.createElement('li');li.textContent=text;out.appendChild(li);});}
-function selectStep(i){const [t,o,a,e]=steps[i];steps.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',String(i===j)));$('detail').innerHTML='<h3>'+t+'</h3><dl><dt>角色待核</dt><dd>'+o+'</dd><dt>現場說明</dt><dd>'+a+'</dd><dt>佐證例</dt><dd>'+e+'</dd></dl>';}
-steps.forEach((_,i)=>$('s'+i).onclick=()=>selectStep(i));
-let demo=false;const inputs=steps.map((_,i)=>$('v'+i));const fmt=new Intl.NumberFormat('zh-TW');
-steps.forEach((_,i)=>{$('personPick'+i).addEventListener('change',()=>{const p=$('personPick'+i).value;if(p&&nutritionRoster.includes(p))$('actor'+i).value=p;else if(nutritionRoster.includes($('actor'+i).value))$('actor'+i).value='';renderTrace();});});
+const readNum=el=>el.validity.badInput?'invalid':el.value;
+
+/* 流程步驟說明 */
+function selectStep(i){const [t,o,a,e,d,note]=steps[i];steps.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',String(i===j)));$('detail').innerHTML='<h3>'+t+'</h3><dl><dt>角色待核</dt><dd>'+o+'</dd><dt>現場說明</dt><dd>'+a+'</dd><dt>佐證例</dt><dd>'+e+'</dd><dt>DHI 面向</dt><dd>'+chips(d)+'<span style="display:block;margin-top:4px">'+note+'</span></dd></dl>';}
+steps.forEach((_,i)=>$('s'+i).addEventListener('click',()=>selectStep(i)));
+
+/* 執行時間軸 */
+function fillList(el,items){el.textContent='';items.forEach(text=>{const li=document.createElement('li');li.textContent=text;el.appendChild(li);});}
+function renderTrace(){
+  let any=false;
+  steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(),stamp=$('when'+i).value;$('personPick'+i).value=nutritionRoster.find(n=>normKey(n)===normKey(actor))||'';any=any||!!(actor||stamp);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';});
+  setMode($('traceMode'),any,'紀錄','手動輸入 · 未經系統驗證','紀錄待填');
+  const times=steps.map((_,i)=>$('when'+i).value);
+  const grouped=traceWork(steps.map((_,i)=>[$('actor'+i).value,times[i]]));
+  fillList($('traceAttribution'),grouped.length?grouped.map(x=>x.actor+'：'+x.steps.map(i=>steps[i][0]).join('、')):['尚無同時填寫執行者和時間的步驟。']);
+  const gaps=traceIntervals(times);
+  const total=gaps.length>1?gaps.reduce((s,g)=>s+g[2],0):null;
+  fillList($('traceIntervals'),gaps.length?gaps.map(([a,b,m])=>stageLabels[a]+' → '+stageLabels[b]+'：'+formatMinutes(m)).concat(total!==null?['全程（'+stageLabels[gaps[0][0]]+' → '+stageLabels[gaps[gaps.length-1][1]]+'）：'+formatMinutes(total)]:[]):['至少填兩個時間才能計算間隔。']);
+  $('traceWarn').textContent=traceIssues(times,stageLabels,$('cutoff').value).join(' ');
+}
+steps.forEach((_,i)=>$('personPick'+i).addEventListener('change',()=>{const p=$('personPick'+i).value;if(p)$('actor'+i).value=p;else if(nutritionRoster.some(n=>normKey(n)===normKey($('actor'+i).value)))$('actor'+i).value='';renderTrace();}));
+
+/* 個別營養師工作量 */
 const workLabels=['營養師','接案','聯繫','評估','回訪','回填'];
 let workSeq=0;const workFields=[];
-function addStaff(initial=[]){const row=++workSeq;const tr=document.createElement('tr');tr.id='wr'+row;tr.innerHTML=workLabels.map((label,i)=>'<td data-label="'+label+'"><input id="w'+row+'c'+i+'" aria-label="第 '+row+' 列 '+label+'" '+(i===0?'maxlength="40" placeholder="姓名或代碼"':'type="number" inputmode="numeric" min="0" step="1" placeholder="—"')+'><span class="result" id="w'+row+'r'+i+'"></span></td>').join('')+'<td data-label="總作業"><strong id="w'+row+'sum">—</strong></td>';$('workRows').appendChild(tr);
- const cells=workLabels.map((_,i)=>$('w'+row+'c'+i)); cells.forEach((el,i)=>{el.value=initial[i]??'';el.addEventListener('input',renderWork);});workFields.push({row,tr,cells});return cells[0];}
+function addStaff(initial=[]){
+  const row=++workSeq;const tr=document.createElement('tr');tr.id='wr'+row;
+  tr.innerHTML=workLabels.map((label,i)=>'<td data-label="'+label+'"><input id="w'+row+'c'+i+'" aria-label="第 '+row+' 列 '+label+'" '+(i===0?'maxlength="40" placeholder="姓名或代碼"':numAttrs+' placeholder="—"')+'><span class="result" id="w'+row+'r'+i+'"></span></td>').join('')+'<td data-label="總作業"><strong id="w'+row+'sum">—</strong></td><td class="rmcell"><button type="button" class="rm" aria-label="移除第 '+row+' 列">移除</button></td>';
+  $('workRows').appendChild(tr);
+  const cells=workLabels.map((_,i)=>$('w'+row+'c'+i));
+  cells.forEach((el,i)=>{el.value=initial[i]??'';el.addEventListener('input',renderWork);});
+  const entry={row,tr,cells};workFields.push(entry);
+  tr.querySelector('.rm').addEventListener('click',()=>{if(demo)demoEdited=true;const k=workFields.indexOf(entry);if(k>=0)workFields.splice(k,1);tr.remove();renderWork();($('workRows').querySelector('input')||$('addStaff')).focus();});
+  return cells[0];
+}
+let lastWork=null;
 function renderWork(){
- const raw=workFields.map(({cells})=>cells.map(el=>el.validity.badInput?'invalid':el.value));
- const result=workload(raw);const show=v=>v===null||result.error?'—':fmt.format(v);
- $('workError').textContent=result.error;$('workScope').textContent=$('scope').textContent;$('workMode').textContent=demo?'虛構示範 · 非院內工作量':raw.some(r=>r.slice(1).some(v=>v!==''))?'手動彙總 · 非系統驗證':'工作量待填';$('workMode').classList.toggle('demo',demo);
- let j=0;workFields.forEach(({row,tr},i)=>{const active=raw[i].some(v=>v.trim()!=='');tr.dataset.blank=String(!active);const d=active?result.rows[j++]:null;
-  $('w'+row+'r0').textContent=d?.name||'';for(let k=1;k<6;k++)$('w'+row+'r'+k).textContent=d?show(d.values[k-1]):'';$('w'+row+'sum').textContent=d?show(d.total):'—';});
- const totals=[...result.totals,result.total];$('workFoot').innerHTML='<tr><td>已列人員合計</td>'+totals.map((v,i)=>'<td data-label="'+(workLabels[i+1]??'總作業')+'">'+show(v)+'</td>').join('')+'</tr>';
+  const raw=workFields.map(({cells})=>cells.map(readNum));
+  const result=workload(raw);lastWork=result;const show=v=>v===null||result.error?'—':fmt.format(v);
+  $('workError').textContent=result.error;$('workScope').textContent=$('scope').textContent;
+  setMode($('workMode'),raw.some(r=>r.slice(1).some(v=>v!=='')),'工作量','手動彙總 · 非系統驗證','工作量待填');
+  let j=0;
+  workFields.forEach(({row,tr},i)=>{const active=raw[i].some(v=>v.trim()!=='');tr.dataset.blank=String(!active);const d=active?result.rows[j++]:null;
+    $('w'+row+'r0').textContent=d?.name||'';for(let k=1;k<6;k++)$('w'+row+'r'+k).textContent=d?show(d.values[k-1]):'';$('w'+row+'sum').textContent=d?show(d.total):'—';});
+  const totals=[...result.totals,result.total];
+  $('workFoot').innerHTML='<tr><td>已列人員合計</td>'+totals.map((v,i)=>'<td data-label="'+(workLabels[i+1]??'總作業')+'">'+show(v)+'</td>').join('')+'<td class="rmcell"></td></tr>';
+  const incomplete=result.error?0:result.rows.filter(r=>r.values.includes(null)).length;
+  $('workNote').textContent=incomplete?'尚有 '+incomplete+' 位人員有空欄，合計暫不計算。確認未做請填 0；本期沒有執行的人員可按「移除」。':'';
 }
-function resetWork(example=false){workFields.length=0;workSeq=0;$('workRows').textContent='';const sample=example?[['示範 RD-A',12,16,9,8,6],['示範 RD-B',10,11,8,7,5]]:nutritionRoster.map(name=>[name]);sample.forEach(row=>addStaff(row));}
-$('addStaff').onclick=()=>{addStaff().focus();renderWork();};resetWork();
+function resetWork(example=false){workFields.length=0;workSeq=0;$('workRows').textContent='';const sample=example?[['RD01',12,16,9,8,6],['RD02',10,11,8,7,5]]:nutritionRoster.map(name=>[name]);sample.forEach(row=>addStaff(row));}
+$('addStaff').addEventListener('click',()=>{addStaff().focus();renderWork();});
+
+/* Dashboard */
+let last={x:null,ex:null};
 function renderDashboard(x){
- const d=dashboard(x);
- const amount=i=>x.error||x.n[i]===null?'—':fmt.format(x.n[i])+' 件';
- const rate=i=>x.rates[i-1]===null?'—':x.rates[i-1].toFixed(1)+'%';
- $('dTotal').textContent=amount(0);$('dFollow').textContent=rate(3);$('dBack').textContent=rate(4);
- $('dFollowN').textContent=x.error||x.n[3]===null?'完成件數待填':amount(3);
- $('dBackN').textContent=x.error||x.n[4]===null?'回填件數待填':amount(4);
- $('dashGap').textContent='回填差額（納入－已回填）：'+(d.gap===null?'待填':fmt.format(d.gap)+' 件');
- $('dashWatch').textContent=d.watch?'可先核對：'+d.watch[0]+' → '+d.watch[1]+'（相差 '+fmt.format(d.watch[2])+' 件）。差額不是逾期件數。':'差額不等於逾期：需依觀察截止日、未結案或排除原因再判讀。';
+  const d=dashboard(x);
+  const amount=i=>x.error||x.n[i]===null?'—':fmt.format(x.n[i])+' 件';
+  const rate=i=>x.rates[i-1]===null?'—':pct(x.rates[i-1]);
+  $('dTotal').textContent=amount(0);$('dFollow').textContent=rate(3);$('dBack').textContent=rate(4);
+  $('dFollowN').textContent=x.error||x.n[3]===null?'完成件數待填':amount(3);
+  $('dBackN').textContent=x.error||x.n[4]===null?'回填件數待填':amount(4);
+  $('dashGap').textContent='回填差額（納入－已回填）：'+(x.error?'請先修正上方件數':d.gap===null?'待填':fmt.format(d.gap)+' 件');
+  $('dashWatch').textContent=x.error?'':d.watch?'可先核對：'+d.watch[0]+' → '+d.watch[1]+'（相差 '+fmt.format(d.watch[2])+' 件）。差額不是逾期件數。':'差額不等於逾期：需依觀察截止日、未結案或排除原因再判讀。';
 }
-function render(){const x=calculate(inputs.map(el=>el.validity.badInput?'invalid':el.value));$('error').textContent=x.error;$('mode').textContent=demo?'虛構示範 · 非院內實績':inputs.some(i=>i.value!=='')?'手動輸入 · 非系統驗證':'院內數據待填';$('mode').classList.toggle('demo',demo);$('scope').textContent=($('period').value?'期間：'+$('period').value:'期間未填')+'｜'+($('cutoff').value?'觀察截至 '+$('cutoff').value:'截止日未填');x.n.forEach((v,i)=>{$('n'+i).textContent=x.error||v===null?'—':fmt.format(v)+' 件';$('p'+i).textContent=i===0?'同批轉介分母':(x.rates[i-1]===null?'比率待算':x.rates[i-1].toFixed(1)+'% 的納入轉介');});x.rates.forEach((v,i)=>{$('b'+i).style.width=(v??0)+'%';$('r'+i).textContent=v===null?'—':v.toFixed(1)+'%';});renderTrace();renderDashboard(x);renderWork();}
-[...inputs,...traceInputs,$('period'),$('cutoff')].forEach(el=>el.addEventListener('input',render));
-$('demo').onclick=()=>{demo=true;inputs.forEach((i,j)=>i.value=[40,32,24,20,16][j]);$('period').value='虛構期間';$('cutoff').value='';steps.forEach((_,i)=>{$('actor'+i).value=['示範門診窗口','示範營養科窗口','示範營養師甲','示範營養師乙','示範營養師乙'][i];$('when'+i).value=['2026-11-02T09:00','2026-11-02T14:30','2026-11-05T10:00','2026-11-12T11:00','2026-11-12T11:20'][i];});resetWork(true);render();};
-$('clear').onclick=()=>{demo=false;[...inputs,...traceInputs,$('period'),$('cutoff')].forEach(e=>e.value='');resetWork();render();};
-$('print').onclick=()=>window.print();selectStep(0);render();
-</script></html>
+function renderExtras(x){
+  const ex=extras(xinputs.map(readNum),x);
+  $('xerror').textContent=ex.error;
+  extraDefs.forEach(([,,p],i)=>{const v=ex.v[i];$('xr'+i).textContent=ex.rates[i]===null?'—':pct(ex.rates[i]);$('xn'+i).textContent=v===null||ex.error?'選填':fmt.format(v)+'／'+(x.n[p]===null||x.error?'？':fmt.format(x.n[p]))+' 件（'+stageLabels[p]+'）';});
+  return ex;
+}
+function render(){
+  const x=calculate(inputs.map(readNum));
+  $('error').textContent=x.error;
+  setMode($('mode'),[...inputs,...xinputs].some(el=>el.value!==''||el.validity.badInput),'實績','手動輸入 · 非系統驗證','院內數據待填');
+  $('scope').textContent=($('period').value.trim()?'期間：'+$('period').value.trim():'期間未填')+'｜'+($('cutoff').value?'觀察截至 '+$('cutoff').value:'截止日未填');
+  x.n.forEach((v,i)=>{$('n'+i).textContent=x.error||v===null?'—':fmt.format(v)+' 件';$('p'+i).textContent=i===0?'同批轉介分母':x.zeroBase?'分母為 0，不計比率':(x.rates[i-1]===null?'比率待算':pct(x.rates[i-1])+' 的納入轉介');});
+  x.rates.forEach((v,i)=>{$('b'+i).style.width=(v??0)+'%';$('r'+i).textContent=v===null?'—':pct(v);});
+  const ex=renderExtras(x);last={x,ex};
+  $('exportMsg').textContent='';
+  renderTrace();renderDashboard(x);renderWork();
+}
+[...inputs,...xinputs,...traceInputs,$('period'),$('cutoff')].forEach(el=>el.addEventListener('input',render));
+/* 示範資料被手動修改後，標籤改為「示範資料已修改」 */
+document.addEventListener('input',e=>{if(demo&&e.isTrusted)demoEdited=true;},true);
+/* 避免滑鼠滾輪意外改動已聚焦的數字欄 */
+document.addEventListener('wheel',e=>{const el=document.activeElement;if(el&&el.type==='number'&&e.target===el)el.blur();},{passive:true});
+
+/* 匯出（只在本機產生檔案，不經網路） */
+function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function download(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},0);}
+$('exportFhir').addEventListener('click',()=>{
+  const {x,ex}=last;
+  if(x.error||ex.error){$('exportMsg').textContent='請先修正件數錯誤再匯出。';return;}
+  if(x.n[0]===null){$('exportMsg').textContent='請至少填「納入轉介」件數再匯出。';return;}
+  const cutoff=$('cutoff').value;
+  const report=measureReport(x,ex,{base:'https://yht5582-source.github.io/himss-nutrition-referral',now:new Date().toISOString(),cutoff,today:localDate(),demo});
+  download('nutrition-referral-measurereport-'+(cutoff||localDate())+'.json','application/fhir+json',JSON.stringify(report,null,2));
+  $('exportMsg').textContent='已下載 FHIR R4 MeasureReport（彙總型，無病人資料）'+(cutoff?'。':'；觀察截止日未填，period.end 以今天代替。')+(demo?' 檔案已標記為測試資料（HTEST）。':'');
+});
+$('exportCsv').addEventListener('click',()=>{
+  const r=lastWork;const head=[...workLabels,'總作業'];
+  const lines=[head,...r.rows.map(row=>[row.name,...row.values,row.total]),['已列人員合計',...r.totals,r.total]].map(l=>l.map(csvCell).join(','));
+  const meta=['# '+$('scope').textContent+(demo?'｜虛構示範資料':''),'# 作業次數，不是病人人數；空白為未填報'];
+  download('nutrition-workload-'+localDate()+'.csv','text/csv;charset=utf-8','\ufeff'+meta.join('\r\n')+'\r\n'+lines.join('\r\n')+'\r\n');
+});
+
+$('demo').addEventListener('click',()=>{demo=true;demoEdited=false;inputs.forEach((el,j)=>el.value=[40,32,24,20,16][j]);xinputs.forEach((el,j)=>el.value=[18,9,12][j]);$('period').value='虛構期間 2026/11/01–11/30';$('cutoff').value='2026-11-30';steps.forEach((_,i)=>{$('actor'+i).value=['示範門診窗口','示範營養科窗口','RD01','RD02','RD02'][i];$('when'+i).value=['2026-11-02T09:00','2026-11-02T14:30','2026-11-05T10:00','2026-11-12T11:00','2026-11-12T11:20'][i];});resetWork(true);render();});
+$('clear').addEventListener('click',()=>{demo=false;demoEdited=false;[...inputs,...xinputs,...traceInputs,$('period'),$('cutoff')].forEach(el=>el.value='');resetWork();render();});
+$('print').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>{$('defs').dataset.wasOpen=String($('defs').open);$('defs').open=true;});
+window.addEventListener('afterprint',()=>{$('defs').open=$('defs').dataset.wasOpen==='true';});
+resetWork();selectStep(0);render();
+</script>
+</body>
+</html>
