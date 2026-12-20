@@ -43,7 +43,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .xcounts{grid-template-columns:repeat(3,minmax(0,1fr))}
 label{display:grid;align-content:start;gap:5px;font-weight:700}
 label small{font-weight:500;color:var(--muted)}
-input,select{font:inherit;width:100%;min-width:0;background:#fff;padding:8px;border:1px solid #91adac;border-radius:8px;color:var(--ink)}
+input,select,textarea{font:inherit;width:100%;min-width:0;background:#fff;padding:8px;border:1px solid #91adac;border-radius:8px;color:var(--ink)}
+textarea{resize:vertical;line-height:1.5}textarea:focus-visible{outline:3px solid #9b5500;outline-offset:3px}
+.roster{margin:12px 0 4px;padding:12px 14px;background:#eef7f5;border-radius:12px}
 .warn{color:#8a270d;font-weight:750}.warn:empty,.muted:empty{display:none}
 .bars{display:grid;gap:7px}
 .barrow{display:grid;grid-template-columns:6em 1fr 5em;gap:8px;align-items:center}
@@ -179,7 +181,7 @@ details.defs summary{cursor:pointer;font-weight:750}
  <h3 class="printonly" style="margin-top:10px">流程框架</h3><ol id="printflow" class="printonly list"></ol>
  <div class="timeline tablebox">
   <div class="split"><h3>執行時間軸（單一案例）</h3><span class="pill" id="traceMode">紀錄待填</span></div>
-  <p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師，其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。限填作業分工及時間，不填病人資料。</p>
+  <p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師（名單在下方「個別營養師工作量」修改，可填真實姓名），其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。限填作業分工及時間，不填病人資料。</p>
   <table><thead><tr><th scope="col">流程／時間定義</th><th scope="col">由誰執行</th><th scope="col">時間點（台灣時間）</th></tr></thead><tbody id="timelineRows"></tbody></table>
   <p id="traceWarn" class="warn" role="status"></p>
   <div class="traceSummary"><strong>本筆分工摘要</strong><ul id="traceAttribution" class="list"></ul><strong>各步間隔</strong><ul id="traceIntervals" class="list"></ul><p class="muted">分工只顯示同時填有執行者和實際時間的步驟，不會再加進本期工作量，避免重算；當期工作量請依正式紀錄按實際執行者彙總。間隔以相鄰的已填時間計算。</p></div>
@@ -188,7 +190,8 @@ details.defs summary{cursor:pointer;font-weight:750}
 
 <section class="panel" id="work">
  <div class="split"><div><h2>個別營養師工作量</h2><ul class="dhi" aria-label="對應 DHI 面向"><li class="d-gov">治理與人力</li></ul><p class="muted" id="workScope">採用頁首的期間和截止日。</p></div><span id="workMode" class="pill">工作量待填</span></div>
- <p>每列一位營養師。填入同一期間內、依每一步實際執行者填作業次數，不全歸給原接案者，可用一致的代碼代替姓名。單次共同作業只記在一位主責者；空白是未提供，確認未做才填 0。</p>
+ <label class="roster no-print">營養師名單<small>每行一位，或用逗號、頓號分隔，最多 30 位；可填真實姓名或院內代碼。名單會帶入執行時間軸的選單和下表，只存在目前頁面，不上傳。</small><textarea id="roster" rows="2" maxlength="1300" spellcheck="false" autocomplete="off"></textarea></label><p id="rosterNote" class="muted no-print" role="status"></p>
+ <p>每列一位營養師，可直接顯示姓名，或用一致的代碼。填入同一期間內、依每一步實際執行者填作業次數，不全歸給原接案者。單次共同作業只記在一位主責者；空白是未提供，確認未做才填 0。</p>
  <div class="tablebox"><table class="workTable"><thead><tr><th scope="col">營養師</th><th scope="col">接案</th><th scope="col">聯繫</th><th scope="col">評估</th><th scope="col">回訪</th><th scope="col">回填</th><th scope="col">總作業</th><th scope="col" class="rmcol"><span class="muted">操作</span></th></tr></thead><tbody id="workRows"></tbody><tfoot id="workFoot"></tfoot></table></div>
  <p id="workError" class="warn" role="status"></p><p id="workNote" class="muted" role="status"></p>
  <div class="actions"><button type="button" id="addStaff">新增營養師</button><button type="button" id="exportCsv">下載工作量 CSV</button></div>
@@ -207,7 +210,7 @@ details.defs summary{cursor:pointer;font-weight:750}
  <div class="dhi2"><strong>DHI 2.0 預告</strong><p>HIMSS 在 HIMSS26 APAC 預覽了 DHI 2.0：面向由四個擴為五個，AI 融入各面向，並把「AI 賦能人力（AI-enabled workforce）」從治理與人力獨立出來；已公開提到的還有「治理與領導」與「分析」。實際評量項目仍在制定中，因此本頁仍以現行四面向對照。若院內有 AI 輔助轉介，可先整理：工具好不好用、臨床人員是否信任、AI 生命週期監測與風險管理由誰負責。</p></div>
  <div class="grid2" style="margin-top:14px"><div><h3>用現有紀錄說明</h3><ul class="list"><li>轉介與回訪彙總：同一批轉介、固定截止日，跨期追蹤另註。</li><li>一例去識別化的轉介、接觸與回填紀錄；如無自動回傳，說明實際做法。</li><li>列明未結案或未聯繫案件怎麼交班，不把未回填當未服務。</li></ul></div><div><h3>判讀提醒</h3><ul class="list"><li>統計時每筆納入轉介只計一次，各階段為累計抵達件數。</li><li>本工具假設已依序完成各階段；跳步、退出及未滿追蹤窗口須另行說明。</li><li>工作量是作業次數，不是病人人數，也不是績效評比。</li></ul></div></div>
 </section>
-<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/" rel="noreferrer">HIMSS Digital Health Indicator</a>（現行四大面向）；DHI 2.0 預覽：<a href="https://www.healthcareitnews.com/news/asia/himss-update-digital-health-indicator-ai-era" rel="noreferrer">Healthcare IT News 報導</a>。公開示範：RD01–RD06 是示範代碼，不對應公開名單。本頁不是 HIMSS 官方工具，不連接院內系統、不含真實結果，也不代表正式評分。</footer>
+<footer>架構參考：<a href="https://www.himss.org/maturity-models/digital-health-indicator/" rel="noreferrer">HIMSS Digital Health Indicator</a>（現行四大面向）；DHI 2.0 預覽：<a href="https://www.healthcareitnews.com/news/asia/himss-update-digital-health-indicator-ai-era" rel="noreferrer">Healthcare IT News 報導</a>。公開示範：RD01–RD06 是預設示範代碼，不對應公開名單，可在「營養師名單」改成實際姓名。本頁不是 HIMSS 官方工具，不連接院內系統、不含真實結果，也不代表正式評分。</footer>
 </main>
 
 <script id="calculation">
@@ -240,8 +243,14 @@ function extras(raw,x){
   else if(!x.error)extraDefs.forEach(([,label,p],i)=>{if(!error&&v[i]!==null&&x.n[p]!==null&&v[i]>x.n[p])error='「'+label+'」不可超過「'+stageLabels[p]+'」件數。';});
   return {v,error,rates:extraDefs.map(([,,p],i)=>!error&&!x.error&&v[i]!==null&&x.n[p]>0?100*v[i]/x.n[p]:null)};
 }
-const nutritionRoster=['RD01','RD02','RD03','RD04','RD05','RD06'];
+const defaultRoster=['RD01','RD02','RD03','RD04','RD05','RD06'];
 const normKey=s=>String(s).trim().normalize('NFKC').toLowerCase();
+/* 營養師名單：以換行、逗號、頓號或分號分隔；去除重複，最多 max 位，每位最長 40 字 */
+function parseRoster(text,max=30){
+  const seen=new Set(),names=[];let truncated=false;
+  String(text).split(/[\n\r,，、;；]+/).forEach(s=>{const name=s.trim().slice(0,40);const k=normKey(name);if(!name||seen.has(k))return;seen.add(k);if(names.length<max)names.push(name);else truncated=true;});
+  return {names,truncated};
+}
 function traceWork(entries){
   const by=new Map();
   entries.forEach(([name,t],i)=>{const actor=String(name).trim();if(!actor||!t)return;const key=normKey(actor);if(!by.has(key))by.set(key,{actor,steps:[]});by.get(key).steps.push(i);});
@@ -317,8 +326,7 @@ $('steps').innerHTML=steps.map(([t],i)=>'<button type="button" id="s'+i+'" aria-
 $('printflow').innerHTML=steps.map(([t,o,a,e,d])=>'<li><strong>'+t+'</strong>（參考角色：'+o+'）：'+a+' 佐證：'+e+' DHI：'+d.map(k=>dhi[k][0]).join('、')+'。</li>').join('');
 $('defTable').tBodies[0].innerHTML=steps.slice(1).map(([t],i)=>'<tr><td>'+t+'比率</td><td>截至截止日已達「'+t+'」的件數</td><td>同一批納入轉介件數</td><td>'+chips(stageDhi[i+1])+'</td></tr>').join('')+extraDefs.map(([,label,p,k,num])=>'<tr><td>'+label+'占比</td><td>'+num+'</td><td>「'+stageLabels[p]+'」件數</td><td>'+chips([k])+'</td></tr>').join('')+'<tr><td>回填差額</td><td colspan="2">納入轉介件數－結果已回填件數（不等於逾期件數）</td><td>'+chips(['int'])+'</td></tr><tr><td>個別營養師作業次數</td><td colspan="2">依每一步實際執行者計次，不是病人人數</td><td>'+chips(['gov'])+'</td></tr>';
 const timeLabels=['轉介收件','實際聯繫','評估完成','回訪完成','實際回填'];
-const nutritionOptions='<option value="">選擇營養師</option>'+nutritionRoster.map(n=>'<option>'+n+'</option>').join('');
-$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'：選擇營養師">'+nutritionOptions+'</select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'：執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'：實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td></tr>').join('');
+$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'：選擇營養師"></select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'：執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'：實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td></tr>').join('');
 const inputs=steps.map((_,i)=>$('v'+i));
 const xinputs=extraDefs.map((_,i)=>$('x'+i));
 const traceInputs=steps.flatMap((_,i)=>[$('actor'+i),$('when'+i)]);
@@ -328,11 +336,16 @@ const readNum=el=>el.validity.badInput?'invalid':el.value;
 function selectStep(i){const [t,o,a,e,d,note]=steps[i];steps.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',String(i===j)));$('detail').innerHTML='<h3>'+t+'</h3><dl><dt>角色待核</dt><dd>'+o+'</dd><dt>現場說明</dt><dd>'+a+'</dd><dt>佐證例</dt><dd>'+e+'</dd><dt>DHI 面向</dt><dd>'+chips(d)+'<span style="display:block;margin-top:4px">'+note+'</span></dd></dl>';}
 steps.forEach((_,i)=>$('s'+i).addEventListener('click',()=>selectStep(i)));
 
+/* 營養師名單（使用者輸入，一律以純文字建立選項） */
+let roster=[...defaultRoster];
+function fillPickers(){steps.forEach((_,i)=>{const sel=$('personPick'+i);sel.textContent='';sel.add(new Option(roster.length?'選擇營養師':'名單是空的',''));roster.forEach(n=>sel.add(new Option(n,n)));});}
+const rosterMatch=name=>roster.find(n=>normKey(n)===normKey(name))||'';
+
 /* 執行時間軸 */
 function fillList(el,items){el.textContent='';items.forEach(text=>{const li=document.createElement('li');li.textContent=text;el.appendChild(li);});}
 function renderTrace(){
   let any=false;
-  steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(),stamp=$('when'+i).value;$('personPick'+i).value=nutritionRoster.find(n=>normKey(n)===normKey(actor))||'';any=any||!!(actor||stamp);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';});
+  steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(),stamp=$('when'+i).value;$('personPick'+i).value=rosterMatch(actor);any=any||!!(actor||stamp);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';});
   setMode($('traceMode'),any,'紀錄','手動輸入 · 未經系統驗證','紀錄待填');
   const times=steps.map((_,i)=>$('when'+i).value);
   const grouped=traceWork(steps.map((_,i)=>[$('actor'+i).value,times[i]]));
@@ -342,7 +355,7 @@ function renderTrace(){
   fillList($('traceIntervals'),gaps.length?gaps.map(([a,b,m])=>stageLabels[a]+' → '+stageLabels[b]+'：'+formatMinutes(m)).concat(total!==null?['全程（'+stageLabels[gaps[0][0]]+' → '+stageLabels[gaps[gaps.length-1][1]]+'）：'+formatMinutes(total)]:[]):['至少填兩個時間才能計算間隔。']);
   $('traceWarn').textContent=traceIssues(times,stageLabels,$('cutoff').value).join(' ');
 }
-steps.forEach((_,i)=>$('personPick'+i).addEventListener('change',()=>{const p=$('personPick'+i).value;if(p)$('actor'+i).value=p;else if(nutritionRoster.some(n=>normKey(n)===normKey($('actor'+i).value)))$('actor'+i).value='';renderTrace();}));
+steps.forEach((_,i)=>$('personPick'+i).addEventListener('change',()=>{const p=$('personPick'+i).value;if(p)$('actor'+i).value=p;else if(rosterMatch($('actor'+i).value))$('actor'+i).value='';renderTrace();}));
 
 /* 個別營養師工作量 */
 const workLabels=['營養師','接案','聯繫','評估','回訪','回填'];
@@ -354,9 +367,31 @@ function addStaff(initial=[]){
   const cells=workLabels.map((_,i)=>$('w'+row+'c'+i));
   cells.forEach((el,i)=>{el.value=initial[i]??'';el.addEventListener('input',renderWork);});
   const entry={row,tr,cells};workFields.push(entry);
-  tr.querySelector('.rm').addEventListener('click',()=>{if(demo)demoEdited=true;const k=workFields.indexOf(entry);if(k>=0)workFields.splice(k,1);tr.remove();renderWork();($('workRows').querySelector('input')||$('addStaff')).focus();});
+  tr.querySelector('.rm').addEventListener('click',()=>{if(demo)demoEdited=true;removeRow(entry);renderWork();($('workRows').querySelector('input')||$('addStaff')).focus();});
   return cells[0];
 }
+function removeRow(entry){const k=workFields.indexOf(entry);if(k>=0)workFields.splice(k,1);entry.tr.remove();}
+/* 名單變更時同步工作量列：新名字加列；從名單刪掉且沒填數字的列移除；已填數字的列一律保留；依名單順序排列 */
+function syncRosterRows(oldNames,newNames){
+  const oldKeys=new Set(oldNames.map(normKey)),newKeys=new Set(newNames.map(normKey));
+  workFields.slice().forEach(f=>{const k=normKey(f.cells[0].value);const hasNum=f.cells.slice(1).some(c=>c.value!==''||c.validity.badInput);if(k&&oldKeys.has(k)&&!newKeys.has(k)&&!hasNum)removeRow(f);});
+  const present=new Set(workFields.map(f=>normKey(f.cells[0].value)));
+  newNames.forEach(n=>{if(!present.has(normKey(n)))addStaff([n]);});
+  const order=new Map(newNames.map((n,i)=>[normKey(n),i]));
+  workFields.sort((a,b)=>(order.get(normKey(a.cells[0].value))??1e9)-(order.get(normKey(b.cells[0].value))??1e9));
+  workFields.forEach(f=>$('workRows').appendChild(f.tr));
+}
+let rosterTimer;
+function applyRoster(){
+  clearTimeout(rosterTimer);
+  const {names,truncated}=parseRoster($('roster').value);
+  const old=roster;roster=names;fillPickers();syncRosterRows(old,names);
+  $('rosterNote').textContent=(truncated?'名單超過 30 位，只取前 30 位。':'')+(names.length?'':'名單是空的：時間軸選單沒有選項，仍可手動填執行者。');
+  renderTrace();renderWork();
+}
+$('roster').value=roster.join(', ');
+$('roster').addEventListener('input',()=>{clearTimeout(rosterTimer);rosterTimer=setTimeout(applyRoster,350);});
+$('roster').addEventListener('change',applyRoster);
 let lastWork=null;
 function renderWork(){
   const raw=workFields.map(({cells})=>cells.map(readNum));
@@ -371,7 +406,7 @@ function renderWork(){
   const incomplete=result.error?0:result.rows.filter(r=>r.values.includes(null)).length;
   $('workNote').textContent=incomplete?'尚有 '+incomplete+' 位人員有空欄，合計暫不計算。確認未做請填 0；本期沒有執行的人員可按「移除」。':'';
 }
-function resetWork(example=false){workFields.length=0;workSeq=0;$('workRows').textContent='';const sample=example?[['RD01',12,16,9,8,6],['RD02',10,11,8,7,5]]:nutritionRoster.map(name=>[name]);sample.forEach(row=>addStaff(row));}
+function resetWork(example=false){workFields.length=0;workSeq=0;$('workRows').textContent='';const sample=example?[['RD01',12,16,9,8,6],['RD02',10,11,8,7,5]]:roster.map(name=>[name]);sample.forEach(row=>addStaff(row));}
 $('addStaff').addEventListener('click',()=>{addStaff().focus();renderWork();});
 
 /* Dashboard */
@@ -433,7 +468,7 @@ $('clear').addEventListener('click',()=>{demo=false;demoEdited=false;[...inputs,
 $('print').addEventListener('click',()=>window.print());
 window.addEventListener('beforeprint',()=>{$('defs').dataset.wasOpen=String($('defs').open);$('defs').open=true;});
 window.addEventListener('afterprint',()=>{$('defs').open=$('defs').dataset.wasOpen==='true';});
-resetWork();selectStep(0);render();
+fillPickers();resetWork();selectStep(0);render();
 </script>
 </body>
 </html>
