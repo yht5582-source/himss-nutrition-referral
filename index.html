@@ -95,7 +95,8 @@ details.defs summary{cursor:pointer;font-weight:750}
 .tablebox th{background:#e6f4f0}
 .tablebox .result{display:block;font-size:.9rem;font-weight:750;min-height:1.3em}
 .traceSummary{margin-top:10px;padding:10px 13px;background:#eef7f5;border-radius:12px}
-.timeline th:first-child{width:30%}
+.timeline th:first-child{width:21%}
+.timeline input[aria-invalid=true]{border-color:#b3261e;background:#fff3f1}
 .timeline .muted{display:block}
 .timeline td select{margin-bottom:6px}
 .timeline input{padding:6px}
@@ -181,10 +182,10 @@ details.defs summary{cursor:pointer;font-weight:750}
  <h3 class="printonly" style="margin-top:10px">流程框架</h3><ol id="printflow" class="printonly list"></ol>
  <div class="timeline tablebox">
   <div class="split"><h3>執行時間軸（單一案例）</h3><span class="pill" id="traceMode">紀錄待填</span></div>
-  <p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師（名單在下方「個別營養師工作量」修改，可填真實姓名），其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。限填作業分工及時間，不填病人資料。</p>
-  <table><thead><tr><th scope="col">流程／時間定義</th><th scope="col">由誰執行</th><th scope="col">時間點（台灣時間）</th></tr></thead><tbody id="timelineRows"></tbody></table>
+  <p class="muted timelineIntro">逐步輸入執行人員或單位與實際時間。同一筆可由不同人接手，每一步分開填。可直接選營養師（名單在下方「個別營養師工作量」修改，可填真實姓名），其他人員或單位可手動填寫。尚未核實請留白；下列角色只是分工參考，不代表已執行。每一步可選執行方式，並簡述作業重點（限 60 字）；勿填病人姓名、病歷號、身分證字號或電話。</p>
+  <table><thead><tr><th scope="col">流程／時間定義</th><th scope="col">由誰執行</th><th scope="col">時間點（台灣時間）</th><th scope="col">方式／紀錄說明</th></tr></thead><tbody id="timelineRows"></tbody></table>
   <p id="traceWarn" class="warn" role="status"></p>
-  <div class="traceSummary"><strong>本筆分工摘要</strong><ul id="traceAttribution" class="list"></ul><strong>各步間隔</strong><ul id="traceIntervals" class="list"></ul><p class="muted">分工只顯示同時填有執行者和實際時間的步驟，不會再加進本期工作量，避免重算；當期工作量請依正式紀錄按實際執行者彙總。間隔以相鄰的已填時間計算。</p></div>
+  <div class="traceSummary"><strong>本筆分工摘要</strong><ul id="traceAttribution" class="list"></ul><strong>各步間隔</strong><ul id="traceIntervals" class="list"></ul><strong>DHI 線索</strong><ul id="traceDhi" class="list"></ul><p class="muted">分工只顯示同時填有執行者和實際時間的步驟，不會再加進本期工作量，避免重算；當期工作量請依正式紀錄按實際執行者彙總。間隔以相鄰的已填時間計算。</p></div>
  </div>
 </section>
 
@@ -203,9 +204,9 @@ details.defs summary{cursor:pointer;font-weight:750}
  <p class="muted">HIMSS 數位健康指標（Digital Health Indicator, DHI）是機構層級的數位健康成熟度評估，用來找出改善方向、擬定數位轉型策略。DHI 沒有針對單一工具的檢核清單；下表說明本頁每個區塊提供哪一個面向的佐證、約談時還要準備什麼。這是對照框架，不是 HIMSS 官方題目或分數。</p>
  <div class="dhicards">
   <article class="dhicard c-gov"><h3>治理與人力 <span class="en">Governance &amp; Workforce</span></h3><dl><dt>HIMSS 看</dt><dd>資料治理與資安，以及數位工具能否支撐可持續的人力。</dd><dt>本頁對應</dt><dd>執行時間軸（每一步誰接手）、個別營養師工作量、指標定義（資料字典）、頁面封鎖對外連線且不存資料。</dd><dt>約談可備</dt><dd>分工與系統權限、未結案件的交班與追蹤責任、工作量能否由系統直接產出、營養師的數位工具訓練。</dd></dl></article>
-  <article class="dhicard c-int"><h3>資訊互通性 <span class="en">Interoperability</span></h3><dl><dt>HIMSS 看</dt><dd>院內外系統、裝置之間的串聯程度，以及資料交換卡在哪裡。</dd><dt>本頁對應</dt><dd>「結果已回填」比率與回填差額、電子回填占比、FHIR MeasureReport 與 CSV 匯出。</dd><dt>約談可備</dt><dd>轉介單與營養回覆是否在同一病歷系統可見、是否需人工抄寫、是否使用 HL7 FHIR 等標準、跨院轉介如何交換結果。</dd></dl></article>
+  <article class="dhicard c-int"><h3>資訊互通性 <span class="en">Interoperability</span></h3><dl><dt>HIMSS 看</dt><dd>院內外系統、裝置之間的串聯程度，以及資料交換卡在哪裡。</dd><dt>本頁對應</dt><dd>「結果已回填」比率與回填差額、電子回填占比、時間軸的轉介管道與回填位置、FHIR MeasureReport 與 CSV 匯出。</dd><dt>約談可備</dt><dd>轉介單與營養回覆是否在同一病歷系統可見、是否需人工抄寫、是否使用 HL7 FHIR 等標準、跨院轉介如何交換結果。</dd></dl></article>
   <article class="dhicard c-pa"><h3>預測性分析 <span class="en">Predictive Analytics</span></h3><dl><dt>HIMSS 看</dt><dd>把資料轉成知識、洞察與成果，並持續追蹤結果。</dd><dt>本頁對應</dt><dd>各階段漏斗比率、最大落差提示、自動觸發轉介占比、時間軸各步間隔。</dd><dt>約談可備</dt><dd>營養風險篩檢或 AI 是否自動觸發轉介；風險提示與實際服務成效分開呈現；指標定義、追蹤頻率與改善行動。</dd></dl></article>
-  <article class="dhicard c-peh"><h3>以人為本的健康照護 <span class="en">Person-Enabled Health</span></h3><dl><dt>HIMSS 看</dt><dd>運用病人入口網站等行動與數位工具、數據驅動照護，提升病人參與與健康成果。</dd><dt>本頁對應</dt><dd>第 2 步「已聯繫」、第 4 步「完成回訪」、數位管道回訪占比。</dd><dt>約談可備</dt><dd>病人可用哪些管道接收衛教與回訪（App、入口網站、簡訊、視訊）；交通、時間與聯絡障礙怎麼處理；流程件數不等於臨床成效。</dd></dl></article>
+  <article class="dhicard c-peh"><h3>以人為本的健康照護 <span class="en">Person-Enabled Health</span></h3><dl><dt>HIMSS 看</dt><dd>運用病人入口網站等行動與數位工具、數據驅動照護，提升病人參與與健康成果。</dd><dt>本頁對應</dt><dd>第 2 步「已聯繫」、第 4 步「完成回訪」的聯繫／回訪方式、數位管道回訪占比。</dd><dt>約談可備</dt><dd>病人可用哪些管道接收衛教與回訪（App、入口網站、簡訊、視訊）；交通、時間與聯絡障礙怎麼處理；流程件數不等於臨床成效。</dd></dl></article>
  </div>
  <div class="dhi2"><strong>DHI 2.0 預告</strong><p>HIMSS 在 HIMSS26 APAC 預覽了 DHI 2.0：面向由四個擴為五個，AI 融入各面向，並把「AI 賦能人力（AI-enabled workforce）」從治理與人力獨立出來；已公開提到的還有「治理與領導」與「分析」。實際評量項目仍在制定中，因此本頁仍以現行四面向對照。若院內有 AI 輔助轉介，可先整理：工具好不好用、臨床人員是否信任、AI 生命週期監測與風險管理由誰負責。</p></div>
  <div class="grid2" style="margin-top:14px"><div><h3>用現有紀錄說明</h3><ul class="list"><li>轉介與回訪彙總：同一批轉介、固定截止日，跨期追蹤另註。</li><li>一例去識別化的轉介、接觸與回填紀錄；如無自動回傳，說明實際做法。</li><li>列明未結案或未聯繫案件怎麼交班，不把未回填當未服務。</li></ul></div><div><h3>判讀提醒</h3><ul class="list"><li>統計時每筆納入轉介只計一次，各階段為累計抵達件數。</li><li>本工具假設已依序完成各階段；跳步、退出及未滿追蹤窗口須另行說明。</li><li>工作量是作業次數，不是病人人數，也不是績效評比。</li></ul></div></div>
@@ -275,6 +276,8 @@ function traceIntervals(times){
   return out;
 }
 function formatMinutes(m){const a=Math.abs(m),s=m<0?'－':'';return a<60?s+Math.round(a)+' 分鐘':a<2880?s+(a/60).toFixed(1).replace(/\.0$/,'')+' 小時':s+(a/1440).toFixed(1).replace(/\.0$/,'')+' 天';}
+/* 說明欄個資防呆：疑似身分證字號、手機號碼或 7 碼以上數字（病歷號） */
+function noteFlag(text){const s=String(text).normalize('NFKC');return /[A-Z][1289]\d{8}/i.test(s)||/09\d{2}[-\s]?\d{3}[-\s]?\d{3}/.test(s)||/\d{7,}/.test(s);}
 function workload(a){
   const rows=a.filter(r=>r.some(x=>String(x).trim()!=='')).map(r=>({name:String(r[0]).trim(),values:r.slice(1).map(toCount)}));
   const keys=rows.map(r=>normKey(r.name));
@@ -307,6 +310,14 @@ const steps=[
 ['完成評估','營養師','完成營養評估或諮詢，記錄可行照護計畫。','實際完成日期；已排約不等於完成。',['gov','int'],'評估由誰執行、權限如何設定；評估紀錄是否寫回病歷供其他團隊查看。'],
 ['完成回訪','營養科追蹤人員','回看是否開始執行、有無困難，以及是否需要再轉介。','回訪日期、結果；未到診或未接通如何處理。',['peh','pa'],'病人能否用數位工具回報執行狀況；回訪結果是否被追蹤成指標。'],
 ['結果已回填','營養科與原轉介端','將回訪結果補回約定位置，確認原轉介端能否讀取。','實際回填位置、時間、可見範圍及尚未回填原因。',['int','pa'],'原轉介端能否在自己的系統看到結果；回填率是否用來追蹤閉環成效。']];
+/* 每一步的「方式」選項：[欄位名稱, 選項] */
+const stepMethods=[
+['轉介管道',['電子轉介單','篩檢或 AI 自動觸發','紙本或電話','其他']],
+['聯繫方式',['電話','簡訊','App／病人入口網站','視訊','當面']],
+['評估方式',['門診','病房床邊','遠距（視訊／電話）','其他']],
+['回訪方式',['電話','簡訊','App／病人入口網站','視訊','門診']],
+['回填位置',['病歷系統（轉介端可見）','病歷系統（需另行通知）','紙本或口頭','其他']]];
+const digitalChannels=['簡訊','App／病人入口網站','視訊'];
 const stageDhi=[['pa'],['peh','pa'],['pa'],['peh','pa'],['int','pa']];
 const $=id=>document.getElementById(id);
 const chips=keys=>'<ul class="dhi">'+keys.map(k=>'<li class="d-'+k+'">'+dhi[k][0]+'</li>').join('')+'</ul>';
@@ -326,10 +337,10 @@ $('steps').innerHTML=steps.map(([t],i)=>'<button type="button" id="s'+i+'" aria-
 $('printflow').innerHTML=steps.map(([t,o,a,e,d])=>'<li><strong>'+t+'</strong>（參考角色：'+o+'）：'+a+' 佐證：'+e+' DHI：'+d.map(k=>dhi[k][0]).join('、')+'。</li>').join('');
 $('defTable').tBodies[0].innerHTML=steps.slice(1).map(([t],i)=>'<tr><td>'+t+'比率</td><td>截至截止日已達「'+t+'」的件數</td><td>同一批納入轉介件數</td><td>'+chips(stageDhi[i+1])+'</td></tr>').join('')+extraDefs.map(([,label,p,k,num])=>'<tr><td>'+label+'占比</td><td>'+num+'</td><td>「'+stageLabels[p]+'」件數</td><td>'+chips([k])+'</td></tr>').join('')+'<tr><td>回填差額</td><td colspan="2">納入轉介件數－結果已回填件數（不等於逾期件數）</td><td>'+chips(['int'])+'</td></tr><tr><td>個別營養師作業次數</td><td colspan="2">依每一步實際執行者計次，不是病人人數</td><td>'+chips(['gov'])+'</td></tr>';
 const timeLabels=['轉介收件','實際聯繫','評估完成','回訪完成','實際回填'];
-$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'：選擇營養師"></select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'：執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'：實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td></tr>').join('');
+$('timelineRows').innerHTML=steps.map(([step,role],i)=>'<tr><td><strong>'+step+'</strong><small class="muted">'+timeLabels[i]+'時間｜參考：'+role+'</small></td><td data-label="由誰執行"><select id="personPick'+i+'" aria-label="'+step+'：選擇營養師"></select><input maxlength="40" id="actor'+i+'" aria-label="'+step+'：執行者" placeholder="填人員或單位"><span class="result" id="who'+i+'"></span></td><td data-label="時間點（台灣時間）"><input id="when'+i+'" type="datetime-local" aria-label="'+step+'：實際時間（台灣時間）"><span class="result" id="at'+i+'"></span></td><td data-label="方式／紀錄說明"><select id="method'+i+'" aria-label="'+step+'：'+stepMethods[i][0]+'"><option value="">'+stepMethods[i][0]+'</option>'+stepMethods[i][1].map(o=>'<option>'+o+'</option>').join('')+'</select><input maxlength="60" id="note'+i+'" aria-label="'+step+'：紀錄說明" placeholder="簡述，勿填病人資料"><span class="result" id="noteOut'+i+'"></span></td></tr>').join('');
 const inputs=steps.map((_,i)=>$('v'+i));
 const xinputs=extraDefs.map((_,i)=>$('x'+i));
-const traceInputs=steps.flatMap((_,i)=>[$('actor'+i),$('when'+i)]);
+const traceInputs=steps.flatMap((_,i)=>[$('actor'+i),$('when'+i),$('method'+i),$('note'+i)]);
 const readNum=el=>el.validity.badInput?'invalid':el.value;
 
 /* 流程步驟說明 */
@@ -345,7 +356,7 @@ const rosterMatch=name=>roster.find(n=>normKey(n)===normKey(name))||'';
 function fillList(el,items){el.textContent='';items.forEach(text=>{const li=document.createElement('li');li.textContent=text;el.appendChild(li);});}
 function renderTrace(){
   let any=false;
-  steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(),stamp=$('when'+i).value;$('personPick'+i).value=rosterMatch(actor);any=any||!!(actor||stamp);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';});
+  steps.forEach((_,i)=>{const actor=$('actor'+i).value.trim(),stamp=$('when'+i).value;$('personPick'+i).value=rosterMatch(actor);const method=$('method'+i).value,note=$('note'+i).value.trim();any=any||!!(actor||stamp||method||note);$('who'+i).textContent=actor||'執行者待填';$('at'+i).textContent=stamp?stamp.replace('T',' ')+'（台灣）':'時間待填';$('noteOut'+i).textContent=[method,note].filter(Boolean).join('｜')||'說明待填';$('note'+i).setAttribute('aria-invalid',String(noteFlag(note)));});
   setMode($('traceMode'),any,'紀錄','手動輸入 · 未經系統驗證','紀錄待填');
   const times=steps.map((_,i)=>$('when'+i).value);
   const grouped=traceWork(steps.map((_,i)=>[$('actor'+i).value,times[i]]));
@@ -353,7 +364,17 @@ function renderTrace(){
   const gaps=traceIntervals(times);
   const total=gaps.length>1?gaps.reduce((s,g)=>s+g[2],0):null;
   fillList($('traceIntervals'),gaps.length?gaps.map(([a,b,m])=>stageLabels[a]+' → '+stageLabels[b]+'：'+formatMinutes(m)).concat(total!==null?['全程（'+stageLabels[gaps[0][0]]+' → '+stageLabels[gaps[gaps.length-1][1]]+'）：'+formatMinutes(total)]:[]):['至少填兩個時間才能計算間隔。']);
-  $('traceWarn').textContent=traceIssues(times,stageLabels,$('cutoff').value).join(' ');
+  const flagged=steps.map((s,i)=>noteFlag($('note'+i).value)?'「'+s[0]+'」的說明疑似含身分證字號、電話或病歷號，請刪除；本頁只記作業分工。':'').filter(Boolean);
+  $('traceWarn').textContent=[...flagged,...traceIssues(times,stageLabels,$('cutoff').value)].join(' ');
+  /* 依「方式」標出可作為 DHI 佐證的線索 */
+  const m=steps.map((_,i)=>$('method'+i).value),clues=[];
+  if(m[0]==='篩檢或 AI 自動觸發')clues.push('預測性分析：轉介由篩檢或 AI 自動觸發。');
+  if(m[0]==='電子轉介單')clues.push('資訊互通性：轉介以電子轉介單送達。');
+  const dig=[1,3].filter(i=>digitalChannels.includes(m[i]));
+  if(dig.length)clues.push('以人為本的健康照護：'+dig.map(i=>stageLabels[i]+'用'+m[i]).join('、')+'。');
+  if(m[4]==='病歷系統（轉介端可見）')clues.push('資訊互通性：回填結果在原轉介端系統可直接看到。');
+  else if(m[4])clues.push('資訊互通性改善點：回填為「'+m[4]+'」，原轉介端無法直接在系統看到。');
+  fillList($('traceDhi'),clues.length?clues:['選了各步的方式後，這裡會標出可當作 DHI 佐證或改善點的地方。']);
 }
 steps.forEach((_,i)=>$('personPick'+i).addEventListener('change',()=>{const p=$('personPick'+i).value;if(p)$('actor'+i).value=p;else if(rosterMatch($('actor'+i).value))$('actor'+i).value='';renderTrace();}));
 
@@ -463,7 +484,7 @@ $('exportCsv').addEventListener('click',()=>{
   download('nutrition-workload-'+localDate()+'.csv','text/csv;charset=utf-8','\ufeff'+meta.join('\r\n')+'\r\n'+lines.join('\r\n')+'\r\n');
 });
 
-$('demo').addEventListener('click',()=>{demo=true;demoEdited=false;inputs.forEach((el,j)=>el.value=[40,32,24,20,16][j]);xinputs.forEach((el,j)=>el.value=[18,9,12][j]);$('period').value='虛構期間 2026/11/01–11/30';$('cutoff').value='2026-11-30';steps.forEach((_,i)=>{$('actor'+i).value=['示範門診窗口','示範營養科窗口','RD01','RD02','RD02'][i];$('when'+i).value=['2026-11-02T09:00','2026-11-02T14:30','2026-11-05T10:00','2026-11-12T11:00','2026-11-12T11:20'][i];});resetWork(true);render();});
+$('demo').addEventListener('click',()=>{demo=true;demoEdited=false;inputs.forEach((el,j)=>el.value=[40,32,24,20,16][j]);xinputs.forEach((el,j)=>el.value=[18,9,12][j]);$('period').value='虛構期間 2026/11/01–11/30';$('cutoff').value='2026-11-30';steps.forEach((_,i)=>{$('actor'+i).value=['示範門診窗口','示範營養科窗口','RD01','RD02','RD02'][i];$('when'+i).value=['2026-11-02T09:00','2026-11-02T14:30','2026-11-05T10:00','2026-11-12T11:00','2026-11-12T11:20'][i];$('method'+i).value=['篩檢或 AI 自動觸發','電話','門診','App／病人入口網站','病歷系統（轉介端可見）'][i];$('note'+i).value=['住院營養篩檢陽性後自動產生','首次聯繫即接通，約定門診','完成評估並給飲食計畫','病人經 App 回報執行情形','原轉介醫師已讀'][i];});resetWork(true);render();});
 $('clear').addEventListener('click',()=>{demo=false;demoEdited=false;[...inputs,...xinputs,...traceInputs,$('period'),$('cutoff')].forEach(el=>el.value='');resetWork();render();});
 $('print').addEventListener('click',()=>window.print());
 window.addEventListener('beforeprint',()=>{$('defs').dataset.wasOpen=String($('defs').open);$('defs').open=true;});
